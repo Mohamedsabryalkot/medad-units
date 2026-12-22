@@ -257,11 +257,48 @@
       `${UNITS.length} وحدة · آخر تحديث ${LAST_UPDATE}`;
   }
 
+  // ==== قراءة الوحدات من Google Sheets (الجدول يجب أن يكون "أي شخص لديه الرابط ← عارض") ====
+  const SHEET_ID = "1QirG2oJcg3N66MWdZ7MIL0Wm6ddlR2zuf_7w7FvHOdo";
+  const KEYS = ["id","title","district","address","rooms","area","position","furnishing","license","image","gallery","adUrl","mapUrl","priceSinglePayment","priceTwoPayments","priceMonthly","extraFees","o1l","o1p","o2l","o2p","o3l","o3p","note"];
+
+  async function loadFromSheet() {
+    const r = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1`, { cache: "no-store" });
+    if (!r.ok) throw new Error("sheet");
+    const t = await r.text();
+    const json = JSON.parse(t.slice(t.indexOf("(") + 1, t.lastIndexOf(")")));
+    const units = json.table.rows.map(row => {
+      const o = {};
+      KEYS.forEach((k, i) => { const c = row.c[i]; o[k] = c && c.v != null ? c.v : ""; });
+      const num = v => (v === "" ? undefined : Number(v));
+      const unit = {
+        id: String(o.id), title: String(o.title), district: String(o.district),
+        address: String(o.address), rooms: String(o.rooms), area: num(o.area) || null,
+        position: String(o.position), furnishing: String(o.furnishing), license: String(o.license),
+        image: String(o.image), adUrl: String(o.adUrl),
+        mapUrl: String(o.mapUrl) || `https://www.google.com/maps/search/${encodeURIComponent(o.address)}`,
+        gallery: o.gallery ? String(o.gallery).split(",").map(x => x.trim()).filter(Boolean) : undefined,
+        priceSinglePayment: num(o.priceSinglePayment), priceTwoPayments: num(o.priceTwoPayments),
+        priceMonthly: num(o.priceMonthly), extraFees: num(o.extraFees) || 0,
+        note: o.note ? String(o.note) : undefined
+      };
+      const opts = [[o.o1l, o.o1p], [o.o2l, o.o2p], [o.o3l, o.o3p]]
+        .filter(([l]) => l !== "").map(([l, p]) => ({ label: String(l), price: Number(p) }));
+      if (opts.length) unit.options = opts;
+      return unit;
+    }).filter(u => u.id && u.id !== "id");
+    if (!units.length) throw new Error("empty");
+    return units;
+  }
+
   async function init() {
     try {
-      const r = await fetch("units.json?v=" + Date.now(), { cache: "no-store" });
-      if (r.ok) { const d = await r.json(); UNITS = d.units; LAST_UPDATE = d.lastUpdate; }
-    } catch (e) { /* يبقى الاحتياطي المضمّن */ }
+      UNITS = await loadFromSheet();
+    } catch (e) {
+      try {
+        const r = await fetch("units.json?v=" + Date.now(), { cache: "no-store" });
+        if (r.ok) { const d = await r.json(); UNITS = d.units; LAST_UPDATE = d.lastUpdate; }
+      } catch (e2) { /* يبقى الاحتياطي المضمّن */ }
+    }
     const sel = document.getElementById("district");
     [...new Set(UNITS.map(u => u.district))].forEach(name => {
       const o = document.createElement("option");
