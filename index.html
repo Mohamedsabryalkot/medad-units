@@ -135,9 +135,9 @@
   // ==== بيانات الوحدات: عدّلها أو اربطها بملف JSON لاحقاً ====
   // الأرقام والأسماء هنا وهمية للتجربة فقط.
   const CONTACT_PHONE = "966579725558"; // رقم واتساب بدون + أو مسافات
-  const LAST_UPDATE = "2026-12-22 10:00";
+  let LAST_UPDATE = "2026-12-22 10:00";
 
-  const UNITS = [
+  let UNITS = [
     {
       id: "A104",
       title: "استوديو",
@@ -257,7 +257,11 @@
       `${UNITS.length} وحدة · آخر تحديث ${LAST_UPDATE}`;
   }
 
-  function init() {
+  async function init() {
+    try {
+      const r = await fetch("units.json?v=" + Date.now(), { cache: "no-store" });
+      if (r.ok) { const d = await r.json(); UNITS = d.units; LAST_UPDATE = d.lastUpdate; }
+    } catch (e) { /* يبقى الاحتياطي المضمّن */ }
     const sel = document.getElementById("district");
     [...new Set(UNITS.map(u => u.district))].forEach(name => {
       const o = document.createElement("option");

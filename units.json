@@ -1,0 +1,56 @@
+{
+  "lastUpdate": "2026-12-22 10:00",
+  "units": [
+    {
+      "id": "A104",
+      "title": "استوديو",
+      "license": "ترخيص إعلان: 7100351994",
+      "image": "photos/a104-cover.png",
+      "district": "الرياض",
+      "address": "RRRC4117، 4117 اسماء بنت مالك، 7840، النرجس، الرياض 13342",
+      "rooms": "استوديو",
+      "area": 131,
+      "position": "واجهة",
+      "furnishing": "مجهز",
+      "priceSinglePayment": 55000,
+      "priceTwoPayments": 60000,
+      "priceMonthly": 4700,
+      "extraFees": 0,
+      "adUrl": "https://sa.aqar.fm/%D8%A7%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D9%84%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/%D8%AD%D9%8A-%D8%A7%D9%84%D8%B9%D8%A7%D8%B1%D8%B6/%D8%B4%D8%A7%D8%B1%D8%B9-%D8%AB%D8%B9%D9%84%D8%A8%D8%A9-%D8%A8%D9%86-%D8%B3%D8%B9%D8%AF-%D8%A7%D9%84%D8%AE%D8%B2%D8%B1%D8%AC%D9%8A-%D8%AD%D9%8A-%D8%A7%D9%84%D8%B9%D8%A7%D8%B1%D8%B6-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-6979172",
+      "mapUrl": "https://www.google.com/maps/search/RRRC4117%D8%8C%204117%20%D8%A7%D8%B3%D9%85%D8%A7%D8%A1%20%D8%A8%D9%86%D8%AA%20%D9%85%D8%A7%D9%84%D9%83%D8%8C%207840%D8%8C%20%D8%A7%D9%84%D9%86%D8%B1%D8%AC%D8%B3%D8%8C%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%2013342%D8%8C%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/@24.8998,46.6214,17z?hl=ar"
+    },
+    {
+      "id": "MK-JIWAR-7",
+      "title": "شقة — برج الجوار، مكة",
+      "license": "",
+      "image": "photos/makkah/makkah-haram-view.png",
+      "gallery": [
+        "photos/makkah/makkah-kitchen.png",
+        "photos/makkah/makkah-wardrobe.jpg",
+        "photos/makkah/makkah-03.jpg"
+      ],
+      "district": "مكة",
+      "address": "أجياد، شارع أجياد، خلف مستشفى، حي السد، مكة 24231، المملكة العربية السعودية — الدور السابع",
+      "rooms": "1 / 2 / 3 غرف (حسب الخيار)",
+      "area": null,
+      "position": "إطلالة على ساحة الحرم",
+      "furnishing": "مجهزة",
+      "options": [
+        {
+          "label": "غرفة واحدة — 4 أسرّة، جلسة، مطبخ، دورة مياه",
+          "price": 70000
+        },
+        {
+          "label": "غرفتان — 6 أسرّة، جلسة، مطبخ، دورة مياه",
+          "price": 120000
+        },
+        {
+          "label": "ثلاث غرف — 10 أسرّة، جلستان، مطبخان، دورتا مياه",
+          "price": 200000
+        }
+      ],
+      "note": "الأسعار لشهر رمضان كامل",
+      "mapUrl": "https://maps.google.com/?q=21.4193125,39.8280625"
+    }
+  ]
+}
