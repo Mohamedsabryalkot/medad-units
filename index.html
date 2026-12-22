@@ -114,7 +114,7 @@
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty">لا توجد وحدات مطابقة للبحث.</p>
 
-  <section class="building">
+  <section class="building" id="buildingSection">
     <h2>مرافق المبنى</h2>
     <div class="gallery">
       <figure><img src="photos/building-gym.jpg" alt="الصالة الرياضية" loading="lazy"><figcaption>الصالة الرياضية</figcaption></figure>
@@ -252,6 +252,8 @@
     list = sortUnits(list, s);
 
     document.getElementById("grid").innerHTML = list.map(card).join("");
+    // مرفقات المبنى تظهر فقط عند اختيار منطقة الرياض (المبنى الخاص بها)
+    document.getElementById("buildingSection").style.display = (d === "الرياض") ? "" : "none";
     document.getElementById("empty").style.display = list.length ? "none" : "block";
     document.getElementById("summary").textContent =
       `${UNITS.length} وحدة · آخر تحديث ${LAST_UPDATE}`;
