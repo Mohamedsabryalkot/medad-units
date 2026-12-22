@@ -107,6 +107,11 @@
   .lb-close { top: 16px; right: 16px; }
   .lb-prev { top: 50%; left: 12px; transform: translateY(-50%); }
   .lb-next { top: 50%; right: 12px; transform: translateY(-50%); }
+  .visit { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; border-top: 0.5px solid var(--border); padding-top: 12px; }
+  .visit[hidden] { display: none; }
+  .visit label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); flex: 1 1 130px; }
+  .visit input { font: inherit; padding: 7px 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+  .visit .btn { flex: 1 1 100%; }
   .lb-count { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #fff; font-size: .9rem; }
   @media (max-width: 640px) {
     header { padding: 14px 12px; }
@@ -231,8 +236,8 @@
 
   // ==== الترجمة ====
   const I18N = {
-    ar: { title: "الوحدات المتاحة للتأجير", search: "ابحث باسم الوحدة أو الحي", allDistricts: "كل الأحياء", sortDefault: "الترتيب الافتراضي", sortAsc: "السعر: من الأقل", sortDesc: "السعر: من الأعلى", sortArea: "المساحة: من الأكبر", empty: "لا توجد وحدات مطابقة للبحث.", building: "مرافق المبنى", gym: "الصالة الرياضية", games: "صالة الألعاب", parking: "موقف السيارات", corridor: "الممر", office: "المكتب", footer: "مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة", wa: "💬 تواصل عبر واتساب", brand: "مداد السكن", district: "الحي", area: "المساحة", position: "الموقع", furnishing: "التجهيز", rooms: "عدد الغرف", address: "العنوان", oneTime: "دفعة واحدة (سنوياً)", twoPay: "دفعتين (سنوياً)", monthly: "شهرياً", extra: "رسوم إضافية", ad: "الإعلان والصور", map: "الموقع على الخريطة", whatsapp: "واتساب", noImg: "لا توجد صورة بعد", currency: "ريال", sqm: "م²", waMsg: "مهتم بهذه الوحدة", photos: "صور الوحدة:", langBtn: "EN", font: "الخط", smaller: "تصغير الخط", larger: "تكبير الخط", summary: (n, d) => `${n} وحدة · آخر تحديث ${d}` },
-    en: { title: "Available Units for Rent", search: "Search by unit name or district", allDistricts: "All districts", sortDefault: "Default order", sortAsc: "Price: low to high", sortDesc: "Price: high to low", sortArea: "Area: largest first", empty: "No units match your search.", building: "Building amenities", gym: "Gym", games: "Games room", parking: "Parking", corridor: "Corridor", office: "Office", footer: "Medad Alskan for Real Estate Development & Investment. All rights reserved.", wa: "💬 Contact on WhatsApp", brand: "Medad Alskan", district: "District", area: "Area", position: "Position", furnishing: "Furnishing", rooms: "Rooms", address: "Address", oneTime: "One payment (yearly)", twoPay: "Two payments (yearly)", monthly: "Monthly", extra: "Extra fees", ad: "Listing & photos", map: "View on map", whatsapp: "WhatsApp", noImg: "No photo yet", currency: "SAR", sqm: "m²", waMsg: "I'm interested in this unit", photos: "Unit photos:", langBtn: "عربي", font: "Font", smaller: "Smaller text", larger: "Larger text", summary: (n, d) => `${n} units · last updated ${d}` }
+    ar: { title: "الوحدات المتاحة للتأجير", search: "ابحث باسم الوحدة أو الحي", allDistricts: "كل الأحياء", sortDefault: "الترتيب الافتراضي", sortAsc: "السعر: من الأقل", sortDesc: "السعر: من الأعلى", sortArea: "المساحة: من الأكبر", empty: "لا توجد وحدات مطابقة للبحث.", building: "مرافق المبنى", gym: "الصالة الرياضية", games: "صالة الألعاب", parking: "موقف السيارات", corridor: "الممر", office: "المكتب", footer: "مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة", wa: "💬 تواصل عبر واتساب", brand: "مداد السكن", district: "الحي", area: "المساحة", position: "الموقع", furnishing: "التجهيز", rooms: "عدد الغرف", address: "العنوان", oneTime: "دفعة واحدة (سنوياً)", visit: "تحديد موعد للمعاينة", visitDate: "التاريخ", visitTime: "الوقت", visitSend: "إرسال الموعد عبر واتساب", visitMsg: "أرغب بمعاينة هذه الوحدة", twoPay: "دفعتين (سنوياً)", monthly: "شهرياً", extra: "رسوم إضافية", ad: "الإعلان والصور", map: "الموقع على الخريطة", whatsapp: "واتساب", noImg: "لا توجد صورة بعد", currency: "ريال", sqm: "م²", waMsg: "مهتم بهذه الوحدة", photos: "صور الوحدة:", langBtn: "EN", font: "الخط", smaller: "تصغير الخط", larger: "تكبير الخط", summary: (n, d) => `${n} وحدة · آخر تحديث ${d}` },
+    en: { title: "Available Units for Rent", search: "Search by unit name or district", allDistricts: "All districts", sortDefault: "Default order", sortAsc: "Price: low to high", sortDesc: "Price: high to low", sortArea: "Area: largest first", empty: "No units match your search.", building: "Building amenities", gym: "Gym", games: "Games room", parking: "Parking", corridor: "Corridor", office: "Office", footer: "Medad Alskan for Real Estate Development & Investment. All rights reserved.", wa: "💬 Contact on WhatsApp", brand: "Medad Alskan", district: "District", area: "Area", position: "Position", furnishing: "Furnishing", rooms: "Rooms", address: "Address", oneTime: "One payment (yearly)", visit: "Book a viewing", visitDate: "Date", visitTime: "Time", visitSend: "Send via WhatsApp", visitMsg: "I would like to view this unit", twoPay: "Two payments (yearly)", monthly: "Monthly", extra: "Extra fees", ad: "Listing & photos", map: "View on map", whatsapp: "WhatsApp", noImg: "No photo yet", currency: "SAR", sqm: "m²", waMsg: "I'm interested in this unit", photos: "Unit photos:", langBtn: "عربي", font: "Font", smaller: "Smaller text", larger: "Larger text", summary: (n, d) => `${n} units · last updated ${d}` }
   };
   const SIZES = [90, 100, 115, 130];
   let FONT = "Tajawal", SIZE_IDX = 1;
@@ -289,6 +294,12 @@
             ${u.priceMonthly ? `<div><span>${t("monthly")}</span><strong>${fmt(u.priceMonthly)} ${cur}</strong></div>` : ""}
             ${u.extraFees ? `<div class="fee">${t("extra")}: ${fmt(u.extraFees)} ${cur}</div>` : ""}
           </div>`;
+    const today = new Date().toISOString().slice(0, 10);
+    const visitBox = `<div class="visit" hidden data-id="${u.id}">
+            <label>${t("visitDate")}<input type="date" class="v-date" min="${today}"></label>
+            <label>${t("visitTime")}<input type="time" class="v-time"></label>
+            <button type="button" class="btn wa v-send">${t("visitSend")}</button>
+          </div>`;
     const adBtn = u.adUrl ? `<a class="btn" href="${u.adUrl}" target="_blank" rel="noopener">${t("ad")}</a>` : "";
     return `
       <article class="unit" id="unit-${u.id}">
@@ -308,9 +319,11 @@
           ${pricesHtml}
           <div class="actions">
             ${adBtn}
+            <button type="button" class="btn v-toggle">${t("visit")}</button>
             <a class="btn" href="${u.mapUrl}" target="_blank" rel="noopener">${t("map")}</a>
             <a class="btn wa" href="${waLink(u)}" target="_blank" rel="noopener">${t("whatsapp")}</a>
           </div>
+          ${visitBox}
         </div>
       </article>`;
   }
@@ -438,6 +451,22 @@
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
+  // ==== تحديد موعد المعاينة ====
+  document.addEventListener("click", e => {
+    const btn = e.target.closest(".v-toggle, .v-send");
+    if (!btn) return;
+    const box = btn.closest(".unit").querySelector(".visit");
+    if (btn.classList.contains("v-toggle")) { box.hidden = !box.hidden; return; }
+    const dateEl = box.querySelector(".v-date"), timeEl = box.querySelector(".v-time");
+    if (!dateEl.value) { dateEl.focus(); return; }
+    if (!timeEl.value) { timeEl.focus(); return; }
+    const unit = UNITS.find(u => String(u.id) === box.dataset.id);
+    if (!unit) return;
+    const when = new Date(`${dateEl.value}T${timeEl.value}`).toLocaleString(isAr() ? "ar-SA" : "en-US", { dateStyle: "full", timeStyle: "short" });
+    const msg = `${t("visitMsg")} (${E(unit, "title")} - ${dname(unit.district)})\n${t("visitDate")}: ${when}`;
+    window.open(`https://wa.me/${CONTACT_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  });
+
   // ==== عارض الصور ====
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lbImg");
