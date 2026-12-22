@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="قائمة الوحدات المتاحة للتأجير">
 <title>الوحدات المتاحة للتأجير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <meta name="claude:search" content="صفحة عرض استوديو للإيجار في حي العارض بالرياض لشركة مداد السكن للتطوير والاستثمار العقاري، تعرض صور المبنى ومرافقه وسعر الإيجار وخيارات الدفع والعنوان وزر التواصل عبر واتساب. تشبه صفحات قوائم الوحدات العقارية المتاحة للتأجير.">
 <style>
   :root {
@@ -15,12 +18,13 @@
     --text: #1d2733;
     --muted: #6b7785;
     --border: #e3e8ee;
+    --font: "Tajawal";
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: linear-gradient(rgba(244,246,248,.93), rgba(244,246,248,.97)), url("photos/bg-building.jpg") center / cover fixed no-repeat;
-    font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+    font-family: var(--font), "Segoe UI", Tahoma, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
@@ -84,6 +88,10 @@
   footer .btn.wa { display: inline-block; margin-top: 8px; max-width: 280px; }
   .lang { font: inherit; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.5); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
   .lang:hover { background: rgba(255,255,255,.12); }
+  .hdr-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hdr-tools select { font: inherit; padding: 5px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; }
+  .hdr-tools select option { color: #111; }
+  .hdr-tools .lang { padding: 4px 10px; }
   .unit img, .gallery img { cursor: zoom-in; }
   .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center; z-index: 1000; }
   .lightbox.open { display: flex; }
@@ -104,7 +112,17 @@
       <img src="logo.png" alt="مداد السكن للتطوير والاستثمار العقاري">
       <span data-i18n="brand">مداد السكن</span>
     </div>
-    <button type="button" class="lang" id="langBtn">EN</button>
+    <div class="hdr-tools">
+      <select id="fontSel" aria-label="الخط">
+        <option value="Tajawal">Tajawal</option>
+        <option value="Cairo">Cairo</option>
+        <option value="Almarai">Almarai</option>
+        <option value="system">System</option>
+      </select>
+      <button type="button" class="lang" id="sizeDown" aria-label="تصغير الخط">A−</button>
+      <button type="button" class="lang" id="sizeUp" aria-label="تكبير الخط">A+</button>
+      <button type="button" class="lang" id="langBtn">EN</button>
+    </div>
   </div>
 </header>
 
@@ -200,9 +218,27 @@
 
   // ==== الترجمة ====
   const I18N = {
-    ar: { title: "الوحدات المتاحة للتأجير", search: "ابحث باسم الوحدة أو الحي", allDistricts: "كل الأحياء", sortDefault: "الترتيب الافتراضي", sortAsc: "السعر: من الأقل", sortDesc: "السعر: من الأعلى", sortArea: "المساحة: من الأكبر", empty: "لا توجد وحدات مطابقة للبحث.", building: "مرافق المبنى", gym: "الصالة الرياضية", games: "صالة الألعاب", parking: "موقف السيارات", corridor: "الممر", office: "المكتب", footer: "مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة", wa: "💬 تواصل عبر واتساب", brand: "مداد السكن", district: "الحي", area: "المساحة", position: "الموقع", furnishing: "التجهيز", rooms: "عدد الغرف", address: "العنوان", oneTime: "دفعة واحدة (سنوياً)", twoPay: "دفعتين (سنوياً)", monthly: "شهرياً", extra: "رسوم إضافية", ad: "الإعلان والصور", map: "الموقع على الخريطة", whatsapp: "واتساب", noImg: "لا توجد صورة بعد", currency: "ريال", sqm: "م²", waMsg: "مهتم بهذه الوحدة", photos: "صور الوحدة:", langBtn: "EN", summary: (n, d) => `${n} وحدة · آخر تحديث ${d}` },
-    en: { title: "Available Units for Rent", search: "Search by unit name or district", allDistricts: "All districts", sortDefault: "Default order", sortAsc: "Price: low to high", sortDesc: "Price: high to low", sortArea: "Area: largest first", empty: "No units match your search.", building: "Building amenities", gym: "Gym", games: "Games room", parking: "Parking", corridor: "Corridor", office: "Office", footer: "Medad Alskan for Real Estate Development & Investment. All rights reserved.", wa: "💬 Contact on WhatsApp", brand: "Medad Alskan", district: "District", area: "Area", position: "Position", furnishing: "Furnishing", rooms: "Rooms", address: "Address", oneTime: "One payment (yearly)", twoPay: "Two payments (yearly)", monthly: "Monthly", extra: "Extra fees", ad: "Listing & photos", map: "View on map", whatsapp: "WhatsApp", noImg: "No photo yet", currency: "SAR", sqm: "m²", waMsg: "I'm interested in this unit", photos: "Unit photos:", langBtn: "عربي", summary: (n, d) => `${n} units · last updated ${d}` }
+    ar: { title: "الوحدات المتاحة للتأجير", search: "ابحث باسم الوحدة أو الحي", allDistricts: "كل الأحياء", sortDefault: "الترتيب الافتراضي", sortAsc: "السعر: من الأقل", sortDesc: "السعر: من الأعلى", sortArea: "المساحة: من الأكبر", empty: "لا توجد وحدات مطابقة للبحث.", building: "مرافق المبنى", gym: "الصالة الرياضية", games: "صالة الألعاب", parking: "موقف السيارات", corridor: "الممر", office: "المكتب", footer: "مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة", wa: "💬 تواصل عبر واتساب", brand: "مداد السكن", district: "الحي", area: "المساحة", position: "الموقع", furnishing: "التجهيز", rooms: "عدد الغرف", address: "العنوان", oneTime: "دفعة واحدة (سنوياً)", twoPay: "دفعتين (سنوياً)", monthly: "شهرياً", extra: "رسوم إضافية", ad: "الإعلان والصور", map: "الموقع على الخريطة", whatsapp: "واتساب", noImg: "لا توجد صورة بعد", currency: "ريال", sqm: "م²", waMsg: "مهتم بهذه الوحدة", photos: "صور الوحدة:", langBtn: "EN", font: "الخط", smaller: "تصغير الخط", larger: "تكبير الخط", summary: (n, d) => `${n} وحدة · آخر تحديث ${d}` },
+    en: { title: "Available Units for Rent", search: "Search by unit name or district", allDistricts: "All districts", sortDefault: "Default order", sortAsc: "Price: low to high", sortDesc: "Price: high to low", sortArea: "Area: largest first", empty: "No units match your search.", building: "Building amenities", gym: "Gym", games: "Games room", parking: "Parking", corridor: "Corridor", office: "Office", footer: "Medad Alskan for Real Estate Development & Investment. All rights reserved.", wa: "💬 Contact on WhatsApp", brand: "Medad Alskan", district: "District", area: "Area", position: "Position", furnishing: "Furnishing", rooms: "Rooms", address: "Address", oneTime: "One payment (yearly)", twoPay: "Two payments (yearly)", monthly: "Monthly", extra: "Extra fees", ad: "Listing & photos", map: "View on map", whatsapp: "WhatsApp", noImg: "No photo yet", currency: "SAR", sqm: "m²", waMsg: "I'm interested in this unit", photos: "Unit photos:", langBtn: "عربي", font: "Font", smaller: "Smaller text", larger: "Larger text", summary: (n, d) => `${n} units · last updated ${d}` }
   };
+  const SIZES = [90, 100, 115, 130];
+  let FONT = "Tajawal", SIZE_IDX = 1;
+  function loadDisplayPrefs() {
+    try {
+      FONT = localStorage.getItem("font") || "Tajawal";
+      const i = parseInt(localStorage.getItem("fsIdx"), 10);
+      if (!isNaN(i) && i >= 0 && i < SIZES.length) SIZE_IDX = i;
+    } catch (e) { /* تجاهل */ }
+  }
+  function saveDisplayPrefs() {
+    try { localStorage.setItem("font", FONT); localStorage.setItem("fsIdx", SIZE_IDX); } catch (e) { /* تجاهل */ }
+  }
+  function applyDisplay() {
+    const root = document.documentElement;
+    root.style.setProperty("--font", FONT === "system" ? "system-ui" : `"${FONT}"`);
+    root.style.fontSize = SIZES[SIZE_IDX] + "%";
+    document.getElementById("fontSel").value = FONT;
+  }
   const DISTRICT_EN = { "الرياض": "Riyadh", "مكة": "Makkah" };
   let LANG = (() => { try { return localStorage.getItem("lang") || "ar"; } catch (e) { return "ar"; } })();
   const isAr = () => LANG === "ar";
@@ -311,6 +347,9 @@
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     document.getElementById("langBtn").textContent = t("langBtn");
+    document.getElementById("sizeDown").title = t("smaller");
+    document.getElementById("sizeUp").title = t("larger");
+    document.getElementById("fontSel").title = t("font");
     buildDistricts();
   }
 
@@ -351,6 +390,17 @@
   }
 
   async function init() {
+    loadDisplayPrefs();
+    applyDisplay();
+    document.getElementById("fontSel").addEventListener("change", e => {
+      FONT = e.target.value; applyDisplay(); saveDisplayPrefs();
+    });
+    document.getElementById("sizeDown").addEventListener("click", () => {
+      SIZE_IDX = Math.max(0, SIZE_IDX - 1); applyDisplay(); saveDisplayPrefs();
+    });
+    document.getElementById("sizeUp").addEventListener("click", () => {
+      SIZE_IDX = Math.min(SIZES.length - 1, SIZE_IDX + 1); applyDisplay(); saveDisplayPrefs();
+    });
     try {
       UNITS = await loadFromSheet();
     } catch (e) {
