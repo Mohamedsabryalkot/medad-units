@@ -113,6 +113,24 @@
   .visit label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); flex: 1 1 130px; }
   .visit input { font: inherit; padding: 7px 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
   .visit .btn { flex: 1 1 100%; }
+  .wa-float { position: fixed; bottom: 20px; inset-inline-end: 20px; background: #25d366; color: #fff; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; z-index: 900; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+  .cmp { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); cursor: pointer; }
+  .badge { display: inline-block; align-self: flex-start; font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .badge.available { background: #e7f6ec; color: #1d6b35; }
+  .badge.reserved { background: #fbe9e7; color: #9b2c1c; }
+  .cmp-bar { position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; display: none; align-items: center; gap: 10px; z-index: 900; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+  .cmp-bar.show { display: flex; }
+  .cmp-bar .btn { flex: 0 0 auto; }
+  .cmp-modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; z-index: 1001; padding: 16px; }
+  .cmp-modal.open { display: flex; }
+  .cmp-box { background: #fff; border-radius: 14px; max-width: 900px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; }
+  .cmp-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+  .cmp-close { border: 0; background: none; font-size: 26px; cursor: pointer; color: var(--text); }
+  .cmp-scroll { overflow: auto; padding: 0 18px 18px; }
+  .cmp-tbl { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .cmp-tbl th, .cmp-tbl td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+  .cmp-tbl th { color: var(--muted); font-weight: 600; }
+  @media (max-width: 640px) { .cmp-bar { left: 12px; right: 12px; transform: none; } }
   .lb-count { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #fff; font-size: .9rem; }
   @media (max-width: 640px) {
     header { padding: 14px 12px; }
@@ -181,6 +199,21 @@
   <a class="btn wa" id="footerWa" href="#" target="_blank" rel="noopener" data-i18n="wa">💬 تواصل عبر واتساب</a>
 </footer>
 
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" data-i18n="whatsapp">واتساب</a>
+<div class="cmp-bar" id="cmpBar">
+  <span id="cmpCount"></span>
+  <button type="button" class="btn" id="cmpOpen" data-i18n="cmpOpen">عرض المقارنة</button>
+  <button type="button" class="btn" id="cmpClear" data-i18n="cmpClear">مسح</button>
+</div>
+<div class="cmp-modal" id="cmpModal" aria-hidden="true">
+  <div class="cmp-box">
+    <div class="cmp-head">
+      <strong data-i18n="cmpTitle">مقارنة الوحدات</strong>
+      <button type="button" class="cmp-close" id="cmpClose" aria-label="إغلاق">&times;</button>
+    </div>
+    <div class="cmp-scroll" id="cmpBody"></div>
+  </div>
+</div>
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="إغلاق">&times;</button>
   <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="السابقة">&#8249;</button>
@@ -193,6 +226,18 @@
   // ==== بيانات الوحدات: عدّلها أو اربطها بملف JSON لاحقاً ====
   // الأرقام والأسماء هنا وهمية للتجربة فقط.
   const CONTACT_PHONE = "966579725558"; // رقم واتساب بدون + أو مسافات
+  const PAGE_URL = "https://mohamedsabryalkot.github.io/medad-units/";
+  // ضع معرّف Google Analytics هنا (مثل G-XXXXXXX) لتفعيل تتبع المشاهدات والطلبات، أو اتركه فارغاً
+  const GA_ID = "";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  if (GA_ID) {
+    const g = document.createElement("script");
+    g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(g);
+    gtag("js", new Date()); gtag("config", GA_ID);
+  }
+  const track = (name, params) => { if (GA_ID) gtag("event", name, params || {}); };
   let LAST_UPDATE = "2026-12-22 10:00";
 
   let UNITS = [
@@ -238,8 +283,8 @@
 
   // ==== الترجمة ====
   const I18N = {
-    ar: { title: "الوحدات المتاحة للتأجير", search: "ابحث باسم الوحدة أو الحي", allDistricts: "كل الأحياء", sortDefault: "الترتيب الافتراضي", sortAsc: "السعر: من الأقل", sortDesc: "السعر: من الأعلى", sortArea: "المساحة: من الأكبر", empty: "لا توجد وحدات مطابقة للبحث.", building: "مرافق المبنى", gym: "الصالة الرياضية", games: "صالة الألعاب", parking: "موقف السيارات", corridor: "الممر", office: "المكتب", footer: "مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة", wa: "💬 تواصل عبر واتساب", brand: "مداد السكن", district: "الحي", area: "المساحة", position: "الموقع", furnishing: "التجهيز", rooms: "عدد الغرف", address: "العنوان", oneTime: "دفعة واحدة (سنوياً)", visit: "تحديد موعد للمعاينة", visitDate: "التاريخ", visitTime: "الوقت", visitSend: "إرسال الموعد عبر واتساب", visitMsg: "أرغب بمعاينة هذه الوحدة", twoPay: "دفعتين (سنوياً)", monthly: "شهرياً", extra: "رسوم إضافية", ad: "الإعلان والصور", map: "الموقع على الخريطة", whatsapp: "واتساب", noImg: "لا توجد صورة بعد", currency: "ريال", sqm: "م²", waMsg: "مهتم بهذه الوحدة", photos: "صور الوحدة:", langBtn: "EN", font: "الخط", smaller: "تصغير الخط", larger: "تكبير الخط", summary: (n, d) => `${n} وحدة · آخر تحديث ${d}` },
-    en: { title: "Available Units for Rent", search: "Search by unit name or district", allDistricts: "All districts", sortDefault: "Default order", sortAsc: "Price: low to high", sortDesc: "Price: high to low", sortArea: "Area: largest first", empty: "No units match your search.", building: "Building amenities", gym: "Gym", games: "Games room", parking: "Parking", corridor: "Corridor", office: "Office", footer: "Medad Alskan for Real Estate Development & Investment. All rights reserved.", wa: "💬 Contact on WhatsApp", brand: "Medad Alskan", district: "District", area: "Area", position: "Position", furnishing: "Furnishing", rooms: "Rooms", address: "Address", oneTime: "One payment (yearly)", visit: "Book a viewing", visitDate: "Date", visitTime: "Time", visitSend: "Send via WhatsApp", visitMsg: "I would like to view this unit", twoPay: "Two payments (yearly)", monthly: "Monthly", extra: "Extra fees", ad: "Listing & photos", map: "View on map", whatsapp: "WhatsApp", noImg: "No photo yet", currency: "SAR", sqm: "m²", waMsg: "I'm interested in this unit", photos: "Unit photos:", langBtn: "عربي", font: "Font", smaller: "Smaller text", larger: "Larger text", summary: (n, d) => `${n} units · last updated ${d}` }
+    ar: { title: "الوحدات المتاحة للتأجير", search: "ابحث باسم الوحدة أو الحي", allDistricts: "كل الأحياء", sortDefault: "الترتيب الافتراضي", sortAsc: "السعر: من الأقل", sortDesc: "السعر: من الأعلى", sortArea: "المساحة: من الأكبر", empty: "لا توجد وحدات مطابقة للبحث.", building: "مرافق المبنى", gym: "الصالة الرياضية", games: "صالة الألعاب", parking: "موقف السيارات", corridor: "الممر", office: "المكتب", footer: "مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة", wa: "💬 تواصل عبر واتساب", brand: "مداد السكن", district: "الحي", area: "المساحة", position: "الموقع", furnishing: "التجهيز", rooms: "عدد الغرف", address: "العنوان", oneTime: "دفعة واحدة (سنوياً)", visit: "تحديد موعد للمعاينة", visitDate: "التاريخ", visitTime: "الوقت", visitSend: "إرسال الموعد عبر واتساب", visitMsg: "أرغب بمعاينة هذه الوحدة", twoPay: "دفعتين (سنوياً)", monthly: "شهرياً", extra: "رسوم إضافية", ad: "الإعلان والصور", map: "الموقع على الخريطة", whatsapp: "واتساب", noImg: "لا توجد صورة بعد", currency: "ريال", sqm: "م²", waMsg: "مهتم بهذه الوحدة", photos: "صور الوحدة:", langBtn: "EN", font: "الخط", share: "مشاركة", copied: "تم النسخ", compare: "قارن", yearly: "الدفع الشهري لمدة سنة", saveVs: "توفير", st_available: "متاحة", st_reserved: "محجوزة", cmpOpen: "عرض المقارنة", cmpClear: "مسح", cmpTitle: "مقارنة الوحدات", cmpCount: n => `${n} وحدات محددة`, cmpMax: "يمكن مقارنة ثلاث وحدات كحد أقصى", options: "الخيارات", smaller: "تصغير الخط", larger: "تكبير الخط", summary: (n, d) => `${n} وحدة · آخر تحديث ${d}` },
+    en: { title: "Available Units for Rent", search: "Search by unit name or district", allDistricts: "All districts", sortDefault: "Default order", sortAsc: "Price: low to high", sortDesc: "Price: high to low", sortArea: "Area: largest first", empty: "No units match your search.", building: "Building amenities", gym: "Gym", games: "Games room", parking: "Parking", corridor: "Corridor", office: "Office", footer: "Medad Alskan for Real Estate Development & Investment. All rights reserved.", wa: "💬 Contact on WhatsApp", brand: "Medad Alskan", district: "District", area: "Area", position: "Position", furnishing: "Furnishing", rooms: "Rooms", address: "Address", oneTime: "One payment (yearly)", visit: "Book a viewing", visitDate: "Date", visitTime: "Time", visitSend: "Send via WhatsApp", visitMsg: "I would like to view this unit", twoPay: "Two payments (yearly)", monthly: "Monthly", extra: "Extra fees", ad: "Listing & photos", map: "View on map", whatsapp: "WhatsApp", noImg: "No photo yet", currency: "SAR", sqm: "m²", waMsg: "I'm interested in this unit", photos: "Unit photos:", langBtn: "عربي", font: "Font", share: "Share", copied: "Copied", compare: "Compare", yearly: "Monthly for one year", saveVs: "Save", st_available: "Available", st_reserved: "Reserved", cmpOpen: "View comparison", cmpClear: "Clear", cmpTitle: "Compare units", cmpCount: n => `${n} selected`, cmpMax: "You can compare up to 3 units", options: "Options", smaller: "Smaller text", larger: "Larger text", summary: (n, d) => `${n} units · last updated ${d}` }
   };
   const SIZES = [90, 100, 115, 130];
   let FONT = "Tajawal", SIZE_IDX = 1;
@@ -259,6 +304,7 @@
     root.style.fontSize = SIZES[SIZE_IDX] + "%";
     document.getElementById("fontSel").value = FONT;
   }
+  let CMP = new Set();
   const DISTRICT_EN = { "الرياض": "Riyadh", "مكة": "Makkah" };
   let LANG = (() => { try { return localStorage.getItem("lang") || "ar"; } catch (e) { return "ar"; } })();
   const isAr = () => LANG === "ar";
@@ -278,6 +324,11 @@
 
   function card(u) {
     const cur = t("currency");
+    const st = (u.status === "available" || u.status === "reserved")
+      ? `<span class="badge ${u.status}">${t("st_" + u.status)}</span>` : "";
+    const yearlySave = (u.priceMonthly && u.priceSinglePayment)
+      ? `<div class="fee">${t("yearly")}: ${fmt(u.priceMonthly * 12)} ${cur}${u.priceMonthly * 12 > u.priceSinglePayment ? ` · ${t("saveVs")} ${fmt(u.priceMonthly * 12 - u.priceSinglePayment)} ${cur}` : ""}</div>`
+      : "";
     const img = u.image
       ? `<img src="${u.image}" alt="${E(u, "title")}" loading="lazy">`
       : `<div class="noimg">${t("noImg")}</div>`;
@@ -294,6 +345,7 @@
             ${u.priceSinglePayment ? `<div><span>${t("oneTime")}</span><strong>${fmt(u.priceSinglePayment)} ${cur}</strong></div>` : ""}
             ${u.priceTwoPayments ? `<div><span>${t("twoPay")}</span><strong>${fmt(u.priceTwoPayments)} ${cur}</strong></div>` : ""}
             ${u.priceMonthly ? `<div><span>${t("monthly")}</span><strong>${fmt(u.priceMonthly)} ${cur}</strong></div>` : ""}
+            ${yearlySave}
             ${u.extraFees ? `<div class="fee">${t("extra")}: ${fmt(u.extraFees)} ${cur}</div>` : ""}
           </div>`;
     const today = new Date().toISOString().slice(0, 10);
@@ -308,6 +360,8 @@
         ${img}
         ${gallery}
         <div class="unit-body">
+          ${st}
+          <label class="cmp"><input type="checkbox" class="cmp-chk" data-id="${u.id}"${CMP.has(String(u.id)) ? " checked" : ""}> ${t("compare")}</label>
           <h2>${E(u, "title")}</h2>
           ${u.license ? `<div class="license">${E(u, "license")}</div>` : ""}
           <dl class="facts">
@@ -321,6 +375,7 @@
           ${pricesHtml}
           <div class="actions">
             ${adBtn}
+            <button type="button" class="btn share-btn" data-id="${u.id}">${t("share")}</button>
             <button type="button" class="btn v-toggle">${t("visit")}</button>
             <a class="btn" href="${u.mapUrl}" target="_blank" rel="noopener">${t("map")}</a>
             <a class="btn wa" href="${waLink(u)}" target="_blank" rel="noopener">${t("whatsapp")}</a>
@@ -379,11 +434,12 @@
     document.getElementById("sizeUp").title = t("larger");
     document.getElementById("fontSel").title = t("font");
     buildDistricts();
+    updateCmpBar();
   }
 
   // ==== قراءة الوحدات من Google Sheets (الجدول يجب أن يكون "أي شخص لديه الرابط ← عارض") ====
   const SHEET_ID = "1QirG2oJcg3N66MWdZ7MIL0Wm6ddlR2zuf_7w7FvHOdo";
-  const KEYS = ["id","title","district","address","rooms","area","position","furnishing","license","image","gallery","adUrl","mapUrl","priceSinglePayment","priceTwoPayments","priceMonthly","extraFees","o1l","o1p","o2l","o2p","o3l","o3p","note","title_en","address_en","rooms_en","position_en","furnishing_en","license_en","note_en","o1l_en","o2l_en","o3l_en"];
+  const KEYS = ["id","title","district","address","rooms","area","position","furnishing","license","image","gallery","adUrl","mapUrl","priceSinglePayment","priceTwoPayments","priceMonthly","extraFees","o1l","o1p","o2l","o2p","o3l","o3p","note","title_en","address_en","rooms_en","position_en","furnishing_en","license_en","note_en","o1l_en","o2l_en","o3l_en","status"];
 
   async function loadFromSheet() {
     const r = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1`, { cache: "no-store" });
@@ -406,7 +462,8 @@
         note: o.note ? String(o.note) : undefined,
         title_en: String(o.title_en), address_en: String(o.address_en), rooms_en: String(o.rooms_en),
         position_en: String(o.position_en), furnishing_en: String(o.furnishing_en),
-        license_en: String(o.license_en), note_en: String(o.note_en)
+        license_en: String(o.license_en), note_en: String(o.note_en),
+        status: o.status ? String(o.status) : undefined
       };
       const opts = [[o.o1l, o.o1p, o.o1l_en], [o.o2l, o.o2p, o.o2l_en], [o.o3l, o.o3p, o.o3l_en]]
         .filter(([l]) => l !== "").map(([l, p, le]) => ({ label: String(l), label_en: String(le), price: Number(p) }));
@@ -439,6 +496,7 @@
     }
     ["search", "district", "sort"].forEach(id =>
       document.getElementById(id).addEventListener("input", render));
+    document.getElementById("waFloat").href = `https://wa.me/${CONTACT_PHONE}`;
     document.getElementById("footerWa").href = `https://wa.me/${CONTACT_PHONE}`;
     document.getElementById("langBtn").addEventListener("click", () => {
       LANG = isAr() ? "en" : "ar";
@@ -466,7 +524,75 @@
     if (!unit) return;
     const when = new Date(`${dateEl.value}T${timeEl.value}`).toLocaleString(isAr() ? "ar-SA" : "en-US", { dateStyle: "full", timeStyle: "short" });
     const msg = `${t("visitMsg")} (${E(unit, "title")} - ${dname(unit.district)})\n${t("visitDate")}: ${when}\n${t("photos")} https://mohamedsabryalkot.github.io/medad-units/#unit-${unit.id}`;
+    track("visit_request", { unit: unit.id });
     window.open(`https://wa.me/${CONTACT_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  });
+
+  // ==== المقارنة والمشاركة والتتبع ====
+  function updateCmpBar() {
+    document.getElementById("cmpBar").classList.toggle("show", CMP.size > 0);
+    document.getElementById("cmpCount").textContent = t("cmpCount")(CMP.size);
+  }
+  function openCmp() {
+    const list = UNITS.filter(u => CMP.has(String(u.id)));
+    const cur = t("currency");
+    const price = v => v ? `${fmt(v)} ${cur}` : "—";
+    const rows = [
+      [t("district"), u => dname(u.district)],
+      [t("area"), u => u.area ? `${fmt(u.area)} ${t("sqm")}` : "—"],
+      [t("rooms"), u => E(u, "rooms") || "—"],
+      [t("furnishing"), u => E(u, "furnishing") || "—"],
+      [t("position"), u => E(u, "position") || "—"],
+      [t("oneTime"), u => price(u.priceSinglePayment)],
+      [t("twoPay"), u => price(u.priceTwoPayments)],
+      [t("monthly"), u => price(u.priceMonthly)],
+      [t("options"), u => u.options ? u.options.map(o => `${E(o, "label")}: ${price(o.price)}`).join("<br>") : "—"]
+    ];
+    const head = `<tr><th></th>${list.map(u => `<th>${E(u, "title")}</th>`).join("")}</tr>`;
+    const body = rows.map(([label, f]) => `<tr><th>${label}</th>${list.map(u => `<td>${f(u)}</td>`).join("")}</tr>`).join("");
+    document.getElementById("cmpBody").innerHTML = `<table class="cmp-tbl">${head}${body}</table>`;
+    document.getElementById("cmpModal").classList.add("open");
+    document.getElementById("cmpModal").setAttribute("aria-hidden", "false");
+    track("compare_view", { count: list.length });
+  }
+  function closeCmp() {
+    document.getElementById("cmpModal").classList.remove("open");
+    document.getElementById("cmpModal").setAttribute("aria-hidden", "true");
+  }
+  document.addEventListener("change", e => {
+    if (!e.target.matches(".cmp-chk")) return;
+    const id = e.target.dataset.id;
+    if (e.target.checked) {
+      if (CMP.size >= 3) { e.target.checked = false; alert(t("cmpMax")); return; }
+      CMP.add(id);
+      track("compare_add", { unit: id });
+    } else CMP.delete(id);
+    updateCmpBar();
+  });
+  document.getElementById("cmpOpen").addEventListener("click", openCmp);
+  document.getElementById("cmpClear").addEventListener("click", () => { CMP.clear(); render(); updateCmpBar(); });
+  document.getElementById("cmpClose").addEventListener("click", closeCmp);
+  document.getElementById("cmpModal").addEventListener("click", e => { if (e.target.id === "cmpModal") closeCmp(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.getElementById("cmpModal").classList.contains("open")) closeCmp();
+  });
+  document.addEventListener("click", e => {
+    const sh = e.target.closest(".share-btn");
+    if (sh) {
+      const u = UNITS.find(x => String(x.id) === sh.dataset.id);
+      if (!u) return;
+      const url = `${PAGE_URL}#unit-${u.id}`;
+      track("share", { unit: u.id });
+      if (navigator.share) { navigator.share({ title: E(u, "title"), url }).catch(() => {}); return; }
+      const label = sh.textContent;
+      navigator.clipboard.writeText(url).then(() => {
+        sh.textContent = t("copied");
+        setTimeout(() => { sh.textContent = label; }, 1500);
+      }).catch(() => prompt(t("share"), url));
+      return;
+    }
+    const wa = e.target.closest("a.wa, #waFloat");
+    if (wa) track("whatsapp_click", { where: wa.id || "card" });
   });
 
   // ==== عارض الصور ====
@@ -499,6 +625,7 @@
     }
     const img = e.target.closest("img");
     if (!img || lb.contains(img)) return;
+    track("photo_open");
     const scope = img.closest(".unit, .gallery");
     if (!scope) return;
     const imgs = [...scope.querySelectorAll("img")].filter(i => i.getAttribute("src"));
