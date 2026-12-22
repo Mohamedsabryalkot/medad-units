@@ -84,6 +84,16 @@
   footer .btn.wa { display: inline-block; margin-top: 8px; max-width: 280px; }
   .lang { font: inherit; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.5); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
   .lang:hover { background: rgba(255,255,255,.12); }
+  .unit img, .gallery img { cursor: zoom-in; }
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center; z-index: 1000; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 86vh; object-fit: contain; border-radius: 8px; }
+  .lb-btn { position: absolute; background: rgba(255,255,255,.15); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 24px; cursor: pointer; }
+  .lb-btn:hover { background: rgba(255,255,255,.3); }
+  .lb-close { top: 16px; right: 16px; }
+  .lb-prev { top: 50%; left: 12px; transform: translateY(-50%); }
+  .lb-next { top: 50%; right: 12px; transform: translateY(-50%); }
+  .lb-count { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #fff; font-size: .9rem; }
 </style>
 </head>
 <body>
@@ -132,6 +142,14 @@
   <div data-i18n="footer">مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة</div>
   <a class="btn wa" id="footerWa" href="#" target="_blank" rel="noopener" data-i18n="wa">💬 تواصل عبر واتساب</a>
 </footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="إغلاق">&times;</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="السابقة">&#8249;</button>
+  <img id="lbImg" src="" alt="">
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="التالية">&#8250;</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
 
 <script>
   // ==== بيانات الوحدات: عدّلها أو اربطها بملف JSON لاحقاً ====
@@ -357,6 +375,47 @@
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
+  // ==== عارض الصور ====
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  let lbList = [], lbIdx = 0;
+  function showLb() {
+    lbImg.src = lbList[lbIdx];
+    lbImg.alt = `${lbIdx + 1} / ${lbList.length}`;
+    document.getElementById("lbCount").textContent = `${lbIdx + 1} / ${lbList.length}`;
+    const many = lbList.length > 1;
+    document.getElementById("lbPrev").style.display = many ? "" : "none";
+    document.getElementById("lbNext").style.display = many ? "" : "none";
+  }
+  function openLb(list, i) {
+    lbList = list; lbIdx = i; showLb();
+    lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+  }
+  function closeLb() {
+    lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
+  }
+  function stepLb(d) {
+    lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLb();
+  }
+  document.addEventListener("click", e => {
+    const img = e.target.closest("img");
+    if (!img || lb.contains(img)) return;
+    const scope = img.closest(".unit, .gallery");
+    if (!scope) return;
+    const imgs = [...scope.querySelectorAll("img")].filter(i => i.getAttribute("src"));
+    openLb(imgs.map(i => i.getAttribute("src")), Math.max(0, imgs.indexOf(img)));
+  });
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  document.getElementById("lbPrev").addEventListener("click", () => stepLb(-1));
+  document.getElementById("lbNext").addEventListener("click", () => stepLb(1));
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") stepLb(-1);
+    if (e.key === "ArrowRight") stepLb(1);
+  });
+
   init();
 </script>
 </body>
