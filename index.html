@@ -8,7 +8,7 @@
 <meta name="claude:search" content="صفحة عرض استوديو للإيجار في حي العارض بالرياض لشركة مداد السكن للتطوير والاستثمار العقاري، تعرض صور المبنى ومرافقه وسعر الإيجار وخيارات الدفع والعنوان وزر التواصل عبر واتساب. تشبه صفحات قوائم الوحدات العقارية المتاحة للتأجير.">
 <style>
   :root {
-    --primary: #1f4e79;
+    --primary: #111111;
     --accent: #25d366;
     --bg: #f4f6f8;
     --card: #ffffff;
@@ -19,6 +19,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
+    background: linear-gradient(rgba(244,246,248,.93), rgba(244,246,248,.97)), url("photos/bg-building.jpg") center / cover fixed no-repeat;
     font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
     background: var(--bg);
     color: var(--text);
@@ -33,7 +34,7 @@
   header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; }
   .brand img { height: 44px; width: 44px; object-fit: cover; border-radius: 8px; }
-  h1 { font-size: 1.5rem; margin: 24px 0 4px; }
+  h1 { font-size: 1.8rem; font-weight: 800; margin: 28px 0 4px; }
   .summary { color: var(--muted); margin: 0 0 16px; }
   .toolbar {
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
@@ -48,7 +49,9 @@
   .unit {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06); transition: transform .2s, box-shadow .2s;
   }
+  .unit:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.12); }
   .unit img { width: 100%; height: 170px; object-fit: cover; background: #dfe6ee; }
   .noimg { height: 170px; background: #dfe6ee; color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: .9rem; }
   .unit-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -57,7 +60,7 @@
   .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 12px; font-size: .9rem; margin: 0; }
   .facts dt { color: var(--muted); font-size: .8rem; }
   .facts dd { margin: 0; font-weight: 600; }
-  .prices { background: #f7fbff; border: 1px solid #d8e7f5; border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
+  .prices { background: #f7f7f5; border: 1px solid #e6e6e2; border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
   .prices div { display: flex; justify-content: space-between; gap: 8px; }
   .prices .fee { color: var(--muted); font-size: .8rem; margin-top: 4px; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
@@ -152,6 +155,26 @@
       extraFees: 0,
       adUrl: "https://sa.aqar.fm/%D8%A7%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D9%84%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/%D8%AD%D9%8A-%D8%A7%D9%84%D8%B9%D8%A7%D8%B1%D8%B6/%D8%B4%D8%A7%D8%B1%D8%B9-%D8%AB%D8%B9%D9%84%D8%A8%D8%A9-%D8%A8%D9%86-%D8%B3%D8%B9%D8%AF-%D8%A7%D9%84%D8%AE%D8%B2%D8%B1%D8%AC%D9%8A-%D8%AD%D9%8A-%D8%A7%D9%84%D8%B9%D8%A7%D8%B1%D8%B6-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-6979172",
       mapUrl: "https://www.google.com/maps/search/RRRC4117%D8%8C%204117%20%D8%A7%D8%B3%D9%85%D8%A7%D8%A1%20%D8%A8%D9%86%D8%AA%20%D9%85%D8%A7%D9%84%D9%83%D8%8C%207840%D8%8C%20%D8%A7%D9%84%D9%86%D8%B1%D8%AC%D8%B3%D8%8C%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%2013342%D8%8C%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/@24.8998,46.6214,17z?hl=ar"
+    },
+    {
+      id: "MK-JIWAR-7",
+      title: "شقة — برج الجوار، مكة",
+      license: "",
+      image: "photos/makkah/makkah-haram-view.png",
+      gallery: ["photos/makkah/makkah-kitchen.png", "photos/makkah/makkah-wardrobe.jpg", "photos/makkah/makkah-03.jpg"],
+      district: "السد",
+      address: "أجياد، شارع أجياد، خلف مستشفى، حي السد، مكة 24231، المملكة العربية السعودية — الدور السابع",
+      rooms: "1 / 2 / 3 غرف (حسب الخيار)",
+      area: null,
+      position: "إطلالة على ساحة الحرم",
+      furnishing: "مجهزة",
+      options: [
+        { label: "غرفة واحدة — 4 أسرّة، جلسة، مطبخ، دورة مياه", price: 70000 },
+        { label: "غرفتان — 6 أسرّة، جلسة، مطبخ، دورة مياه", price: 120000 },
+        { label: "ثلاث غرف — 10 أسرّة، جلستان، مطبخان، دورتا مياه", price: 200000 }
+      ],
+      note: "الأسعار لشهر رمضان كامل",
+      mapUrl: "https://maps.google.com/?q=21.4193125,39.8280625"
     }
   ];
 
@@ -171,28 +194,36 @@
     const addr = u.address ? `<div style="grid-column:1/-1"><dt>العنوان</dt><dd>${u.address}</dd></div>` : "";
     const pos = u.position ? `<div><dt>الموقع</dt><dd>${u.position}</dd></div>` : "";
     const furn = u.furnishing ? `<div><dt>التجهيز</dt><dd>${u.furnishing}</dd></div>` : "";
+    const gallery = u.gallery
+      ? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px">${u.gallery.map(s => `<img src="${s}" alt="" loading="lazy" style="width:100%;height:90px;object-fit:cover;border-radius:6px">`).join("")}</div>`
+      : "";
+    const pricesHtml = u.options
+      ? `<div class="prices">${u.options.map(o => `<div><span>${o.label}</span><strong>${fmt(o.price)} ريال</strong></div>`).join("")}${u.note ? `<div class="fee">${u.note}</div>` : ""}</div>`
+      : `<div class="prices">
+            <div><span>دفعة واحدة (سنوياً)</span><strong>${fmt(u.priceSinglePayment)} ريال</strong></div>
+            <div><span>دفعتين (سنوياً)</span><strong>${fmt(u.priceTwoPayments)} ريال</strong></div>
+            ${u.priceMonthly ? `<div><span>شهرياً</span><strong>${fmt(u.priceMonthly)} ريال</strong></div>` : ""}
+            ${u.extraFees ? `<div class="fee">رسوم إضافية: ${fmt(u.extraFees)} ريال</div>` : ""}
+          </div>`;
+    const adBtn = u.adUrl ? `<a class="btn" href="${u.adUrl}" target="_blank" rel="noopener">الإعلان والصور</a>` : "";
     return `
       <article class="unit">
         ${img}
+        ${gallery}
         <div class="unit-body">
           <h2>${u.title}</h2>
-          <div class="license">${u.license}</div>
+          ${u.license ? `<div class="license">${u.license}</div>` : ""}
           <dl class="facts">
             <div><dt>الحي</dt><dd>${u.district}</dd></div>
-            <div><dt>المساحة</dt><dd>${fmt(u.area)} م²</dd></div>
+            ${u.area ? `<div><dt>المساحة</dt><dd>${fmt(u.area)} م²</dd></div>` : ""}
             ${pos}
             ${furn}
             ${rooms}
             ${addr}
           </dl>
-          <div class="prices">
-            <div><span>دفعة واحدة (سنوياً)</span><strong>${fmt(u.priceSinglePayment)} ريال</strong></div>
-            <div><span>دفعتين (سنوياً)</span><strong>${fmt(u.priceTwoPayments)} ريال</strong></div>
-            ${u.priceMonthly ? `<div><span>شهرياً</span><strong>${fmt(u.priceMonthly)} ريال</strong></div>` : ""}
-            ${u.extraFees ? `<div class="fee">رسوم إضافية: ${fmt(u.extraFees)} ريال</div>` : ""}
-          </div>
+          ${pricesHtml}
           <div class="actions">
-            <a class="btn" href="${u.adUrl}" target="_blank" rel="noopener">الإعلان والصور</a>
+            ${adBtn}
             <a class="btn" href="${u.mapUrl}" target="_blank" rel="noopener">الموقع على الخريطة</a>
             <a class="btn wa" href="${waLink(u)}" target="_blank" rel="noopener">واتساب</a>
           </div>
@@ -202,7 +233,7 @@
 
   function sortUnits(list, mode) {
     const arr = [...list];
-    const total = u => u.priceSinglePayment;
+    const total = u => u.priceSinglePayment ?? (u.options ? u.options[0].price : 0);
     if (mode === "priceAsc") arr.sort((a, b) => total(a) - total(b));
     if (mode === "priceDesc") arr.sort((a, b) => total(b) - total(a));
     if (mode === "area") arr.sort((a, b) => b.area - a.area);
