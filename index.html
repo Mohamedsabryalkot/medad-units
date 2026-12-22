@@ -305,6 +305,8 @@
     document.getElementById("fontSel").value = FONT;
   }
   let CMP = new Set();
+  // حالة الوحدة: يقبل الإنجليزية أو العربية من الجدول
+  const STATUS_MAP = { available: "available", "متاح": "available", "متاحة": "available", reserved: "reserved", "محجوز": "reserved", "محجوزة": "reserved" };
   const DISTRICT_EN = { "الرياض": "Riyadh", "مكة": "Makkah" };
   let LANG = (() => { try { return localStorage.getItem("lang") || "ar"; } catch (e) { return "ar"; } })();
   const isAr = () => LANG === "ar";
@@ -463,7 +465,7 @@
         title_en: String(o.title_en), address_en: String(o.address_en), rooms_en: String(o.rooms_en),
         position_en: String(o.position_en), furnishing_en: String(o.furnishing_en),
         license_en: String(o.license_en), note_en: String(o.note_en),
-        status: o.status ? String(o.status) : undefined
+        status: STATUS_MAP[String(o.status).trim()] || undefined
       };
       const opts = [[o.o1l, o.o1p, o.o1l_en], [o.o2l, o.o2p, o.o2l_en], [o.o3l, o.o3p, o.o3l_en]]
         .filter(([l]) => l !== "").map(([l, p, le]) => ({ label: String(l), label_en: String(le), price: Number(p) }));
