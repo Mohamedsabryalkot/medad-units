@@ -82,6 +82,8 @@
     padding: 20px 16px; text-align: center; color: var(--muted);
   }
   footer .btn.wa { display: inline-block; margin-top: 8px; max-width: 280px; }
+  .lang { font: inherit; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.5); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+  .lang:hover { background: rgba(255,255,255,.12); }
 </style>
 </head>
 <body>
@@ -90,45 +92,45 @@
   <div class="wrap">
     <div class="brand">
       <img src="logo.png" alt="مداد السكن للتطوير والاستثمار العقاري">
-      <span>مداد السكن</span>
+      <span data-i18n="brand">مداد السكن</span>
     </div>
-    <span>ع EN</span>
+    <button type="button" class="lang" id="langBtn">EN</button>
   </div>
 </header>
 
 <main class="wrap">
-  <h1>الوحدات المتاحة للتأجير</h1>
+  <h1 data-i18n="title">الوحدات المتاحة للتأجير</h1>
   <p class="summary" id="summary"></p>
 
   <div class="toolbar">
-    <input type="search" id="search" placeholder="ابحث باسم الوحدة أو الحي">
-    <select id="district"><option value="">كل الأحياء</option></select>
+    <input type="search" id="search" data-i18n-ph="search" placeholder="ابحث باسم الوحدة أو الحي">
+    <select id="district"><option value="" data-i18n="allDistricts">كل الأحياء</option></select>
     <select id="sort">
-      <option value="default">الترتيب الافتراضي</option>
-      <option value="priceAsc">السعر: من الأقل</option>
-      <option value="priceDesc">السعر: من الأعلى</option>
-      <option value="area">المساحة: من الأكبر</option>
+      <option value="default" data-i18n="sortDefault">الترتيب الافتراضي</option>
+      <option value="priceAsc" data-i18n="sortAsc">السعر: من الأقل</option>
+      <option value="priceDesc" data-i18n="sortDesc">السعر: من الأعلى</option>
+      <option value="area" data-i18n="sortArea">المساحة: من الأكبر</option>
     </select>
   </div>
 
   <div class="grid" id="grid"></div>
-  <p class="empty" id="empty">لا توجد وحدات مطابقة للبحث.</p>
+  <p class="empty" id="empty" data-i18n="empty">لا توجد وحدات مطابقة للبحث.</p>
 
   <section class="building" id="buildingSection">
-    <h2>مرافق المبنى</h2>
+    <h2 data-i18n="building">مرافق المبنى</h2>
     <div class="gallery">
-      <figure><img src="photos/building-gym.jpg" alt="الصالة الرياضية" loading="lazy"><figcaption>الصالة الرياضية</figcaption></figure>
-      <figure><img src="photos/building-games.jpg" alt="صالة الألعاب" loading="lazy"><figcaption>صالة الألعاب</figcaption></figure>
-      <figure><img src="photos/building-parking.jpg" alt="موقف السيارات" loading="lazy"><figcaption>موقف السيارات</figcaption></figure>
-      <figure><img src="photos/building-corridor.jpg" alt="الممر" loading="lazy"><figcaption>الممر</figcaption></figure>
-      <figure><img src="photos/building-office.jpg" alt="مكتب" loading="lazy"><figcaption>المكتب</figcaption></figure>
+      <figure><img src="photos/building-gym.jpg" alt="الصالة الرياضية" loading="lazy"><figcaption data-i18n="gym">الصالة الرياضية</figcaption></figure>
+      <figure><img src="photos/building-games.jpg" alt="صالة الألعاب" loading="lazy"><figcaption data-i18n="games">صالة الألعاب</figcaption></figure>
+      <figure><img src="photos/building-parking.jpg" alt="موقف السيارات" loading="lazy"><figcaption data-i18n="parking">موقف السيارات</figcaption></figure>
+      <figure><img src="photos/building-corridor.jpg" alt="الممر" loading="lazy"><figcaption data-i18n="corridor">الممر</figcaption></figure>
+      <figure><img src="photos/building-office.jpg" alt="مكتب" loading="lazy"><figcaption data-i18n="office">المكتب</figcaption></figure>
     </div>
   </section>
 </main>
 
 <footer>
-  <div>مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة</div>
-  <a class="btn wa" id="footerWa" href="#" target="_blank" rel="noopener">💬 تواصل عبر واتساب</a>
+  <div data-i18n="footer">مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة</div>
+  <a class="btn wa" id="footerWa" href="#" target="_blank" rel="noopener" data-i18n="wa">💬 تواصل عبر واتساب</a>
 </footer>
 
 <script>
@@ -178,35 +180,47 @@
     }
   ];
 
+  // ==== الترجمة ====
+  const I18N = {
+    ar: { title: "الوحدات المتاحة للتأجير", search: "ابحث باسم الوحدة أو الحي", allDistricts: "كل الأحياء", sortDefault: "الترتيب الافتراضي", sortAsc: "السعر: من الأقل", sortDesc: "السعر: من الأعلى", sortArea: "المساحة: من الأكبر", empty: "لا توجد وحدات مطابقة للبحث.", building: "مرافق المبنى", gym: "الصالة الرياضية", games: "صالة الألعاب", parking: "موقف السيارات", corridor: "الممر", office: "المكتب", footer: "مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة", wa: "💬 تواصل عبر واتساب", brand: "مداد السكن", district: "الحي", area: "المساحة", position: "الموقع", furnishing: "التجهيز", rooms: "عدد الغرف", address: "العنوان", oneTime: "دفعة واحدة (سنوياً)", twoPay: "دفعتين (سنوياً)", monthly: "شهرياً", extra: "رسوم إضافية", ad: "الإعلان والصور", map: "الموقع على الخريطة", whatsapp: "واتساب", noImg: "لا توجد صورة بعد", currency: "ريال", sqm: "م²", waMsg: "مهتم بهذه الوحدة", photos: "صور الوحدة:", langBtn: "EN", summary: (n, d) => `${n} وحدة · آخر تحديث ${d}` },
+    en: { title: "Available Units for Rent", search: "Search by unit name or district", allDistricts: "All districts", sortDefault: "Default order", sortAsc: "Price: low to high", sortDesc: "Price: high to low", sortArea: "Area: largest first", empty: "No units match your search.", building: "Building amenities", gym: "Gym", games: "Games room", parking: "Parking", corridor: "Corridor", office: "Office", footer: "Medad Alskan for Real Estate Development & Investment. All rights reserved.", wa: "💬 Contact on WhatsApp", brand: "Medad Alskan", district: "District", area: "Area", position: "Position", furnishing: "Furnishing", rooms: "Rooms", address: "Address", oneTime: "One payment (yearly)", twoPay: "Two payments (yearly)", monthly: "Monthly", extra: "Extra fees", ad: "Listing & photos", map: "View on map", whatsapp: "WhatsApp", noImg: "No photo yet", currency: "SAR", sqm: "m²", waMsg: "I'm interested in this unit", photos: "Unit photos:", langBtn: "عربي", summary: (n, d) => `${n} units · last updated ${d}` }
+  };
+  const DISTRICT_EN = { "الرياض": "Riyadh", "مكة": "Makkah" };
+  let LANG = (() => { try { return localStorage.getItem("lang") || "ar"; } catch (e) { return "ar"; } })();
+  const isAr = () => LANG === "ar";
+  const t = k => I18N[LANG][k];
+  const dname = d => isAr() ? d : (DISTRICT_EN[d] || d);
+
   // ==== الدوال ====
-  const fmt = n => Number(n).toLocaleString("ar-SA");
+  const fmt = n => Number(n).toLocaleString(isAr() ? "ar-SA" : "en-US");
 
   function waLink(unit) {
     const page = "https://mohamedsabryalkot.github.io/medad-units/";
-    const msg = encodeURIComponent(`مهتم بهذه الوحدة (${unit.title} - ${unit.district})\nصور الوحدة: ${page}#unit-${unit.id}`);
+    const msg = encodeURIComponent(`${t("waMsg")} (${unit.title} - ${dname(unit.district)})\n${t("photos")} ${page}#unit-${unit.id}`);
     return `https://wa.me/${CONTACT_PHONE}?text=${msg}`;
   }
 
   function card(u) {
+    const cur = t("currency");
     const img = u.image
       ? `<img src="${u.image}" alt="${u.title}" loading="lazy">`
-      : `<div class="noimg">لا توجد صورة بعد</div>`;
-    const rooms = u.rooms ? `<div><dt>عدد الغرف</dt><dd>${u.rooms}</dd></div>` : "";
-    const addr = u.address ? `<div style="grid-column:1/-1"><dt>العنوان</dt><dd>${u.address}</dd></div>` : "";
-    const pos = u.position ? `<div><dt>الموقع</dt><dd>${u.position}</dd></div>` : "";
-    const furn = u.furnishing ? `<div><dt>التجهيز</dt><dd>${u.furnishing}</dd></div>` : "";
+      : `<div class="noimg">${t("noImg")}</div>`;
+    const rooms = u.rooms ? `<div><dt>${t("rooms")}</dt><dd>${u.rooms}</dd></div>` : "";
+    const addr = u.address ? `<div style="grid-column:1/-1"><dt>${t("address")}</dt><dd>${u.address}</dd></div>` : "";
+    const pos = u.position ? `<div><dt>${t("position")}</dt><dd>${u.position}</dd></div>` : "";
+    const furn = u.furnishing ? `<div><dt>${t("furnishing")}</dt><dd>${u.furnishing}</dd></div>` : "";
     const gallery = u.gallery
       ? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px">${u.gallery.map(s => `<img src="${s}" alt="" loading="lazy" style="width:100%;height:90px;object-fit:cover;border-radius:6px">`).join("")}</div>`
       : "";
     const pricesHtml = u.options
-      ? `<div class="prices">${u.options.map(o => `<div><span>${o.label}</span><strong>${fmt(o.price)} ريال</strong></div>`).join("")}${u.note ? `<div class="fee">${u.note}</div>` : ""}</div>`
+      ? `<div class="prices">${u.options.map(o => `<div><span>${o.label}</span><strong>${fmt(o.price)} ${cur}</strong></div>`).join("")}${u.note ? `<div class="fee">${u.note}</div>` : ""}</div>`
       : `<div class="prices">
-            ${u.priceSinglePayment ? `<div><span>دفعة واحدة (سنوياً)</span><strong>${fmt(u.priceSinglePayment)} ريال</strong></div>` : ""}
-            ${u.priceTwoPayments ? `<div><span>دفعتين (سنوياً)</span><strong>${fmt(u.priceTwoPayments)} ريال</strong></div>` : ""}
-            ${u.priceMonthly ? `<div><span>شهرياً</span><strong>${fmt(u.priceMonthly)} ريال</strong></div>` : ""}
-            ${u.extraFees ? `<div class="fee">رسوم إضافية: ${fmt(u.extraFees)} ريال</div>` : ""}
+            ${u.priceSinglePayment ? `<div><span>${t("oneTime")}</span><strong>${fmt(u.priceSinglePayment)} ${cur}</strong></div>` : ""}
+            ${u.priceTwoPayments ? `<div><span>${t("twoPay")}</span><strong>${fmt(u.priceTwoPayments)} ${cur}</strong></div>` : ""}
+            ${u.priceMonthly ? `<div><span>${t("monthly")}</span><strong>${fmt(u.priceMonthly)} ${cur}</strong></div>` : ""}
+            ${u.extraFees ? `<div class="fee">${t("extra")}: ${fmt(u.extraFees)} ${cur}</div>` : ""}
           </div>`;
-    const adBtn = u.adUrl ? `<a class="btn" href="${u.adUrl}" target="_blank" rel="noopener">الإعلان والصور</a>` : "";
+    const adBtn = u.adUrl ? `<a class="btn" href="${u.adUrl}" target="_blank" rel="noopener">${t("ad")}</a>` : "";
     return `
       <article class="unit" id="unit-${u.id}">
         ${img}
@@ -215,8 +229,8 @@
           <h2>${u.title}</h2>
           ${u.license ? `<div class="license">${u.license}</div>` : ""}
           <dl class="facts">
-            <div><dt>الحي</dt><dd>${u.district}</dd></div>
-            ${u.area ? `<div><dt>المساحة</dt><dd>${fmt(u.area)} م²</dd></div>` : ""}
+            <div><dt>${t("district")}</dt><dd>${dname(u.district)}</dd></div>
+            ${u.area ? `<div><dt>${t("area")}</dt><dd>${fmt(u.area)} ${t("sqm")}</dd></div>` : ""}
             ${pos}
             ${furn}
             ${rooms}
@@ -225,8 +239,8 @@
           ${pricesHtml}
           <div class="actions">
             ${adBtn}
-            <a class="btn" href="${u.mapUrl}" target="_blank" rel="noopener">الموقع على الخريطة</a>
-            <a class="btn wa" href="${waLink(u)}" target="_blank" rel="noopener">واتساب</a>
+            <a class="btn" href="${u.mapUrl}" target="_blank" rel="noopener">${t("map")}</a>
+            <a class="btn wa" href="${waLink(u)}" target="_blank" rel="noopener">${t("whatsapp")}</a>
           </div>
         </div>
       </article>`;
@@ -256,8 +270,28 @@
     // مرفقات المبنى تظهر فقط عند اختيار منطقة الرياض (المبنى الخاص بها)
     document.getElementById("buildingSection").style.display = (d === "الرياض") ? "" : "none";
     document.getElementById("empty").style.display = list.length ? "none" : "block";
-    document.getElementById("summary").textContent =
-      `${UNITS.length} وحدة · آخر تحديث ${LAST_UPDATE}`;
+    document.getElementById("summary").textContent = t("summary")(UNITS.length, LAST_UPDATE);
+  }
+
+  function buildDistricts() {
+    const sel = document.getElementById("district");
+    const cur = sel.value;
+    sel.innerHTML = `<option value="">${t("allDistricts")}</option>`;
+    [...new Set(UNITS.map(u => u.district))].forEach(name => {
+      const o = document.createElement("option");
+      o.value = name; o.textContent = dname(name); sel.appendChild(o);
+    });
+    sel.value = cur;
+  }
+
+  function applyLang() {
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = isAr() ? "rtl" : "ltr";
+    document.title = t("title");
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    document.getElementById("langBtn").textContent = t("langBtn");
+    buildDistricts();
   }
 
   // ==== قراءة الوحدات من Google Sheets (الجدول يجب أن يكون "أي شخص لديه الرابط ← عارض") ====
@@ -302,15 +336,16 @@
         if (r.ok) { const d = await r.json(); UNITS = d.units; LAST_UPDATE = d.lastUpdate; }
       } catch (e2) { /* يبقى الاحتياطي المضمّن */ }
     }
-    const sel = document.getElementById("district");
-    [...new Set(UNITS.map(u => u.district))].forEach(name => {
-      const o = document.createElement("option");
-      o.value = name; o.textContent = name; sel.appendChild(o);
-    });
     ["search", "district", "sort"].forEach(id =>
       document.getElementById(id).addEventListener("input", render));
-    document.getElementById("footerWa").href =
-      `https://wa.me/${CONTACT_PHONE}`;
+    document.getElementById("footerWa").href = `https://wa.me/${CONTACT_PHONE}`;
+    document.getElementById("langBtn").addEventListener("click", () => {
+      LANG = isAr() ? "en" : "ar";
+      try { localStorage.setItem("lang", LANG); } catch (e) { /* تجاهل */ }
+      applyLang();
+      render();
+    });
+    applyLang();
     render();
     if (location.hash) {
       const el = document.getElementById(location.hash.slice(1));
