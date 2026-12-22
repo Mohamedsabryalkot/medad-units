@@ -463,7 +463,7 @@
     const unit = UNITS.find(u => String(u.id) === box.dataset.id);
     if (!unit) return;
     const when = new Date(`${dateEl.value}T${timeEl.value}`).toLocaleString(isAr() ? "ar-SA" : "en-US", { dateStyle: "full", timeStyle: "short" });
-    const msg = `${t("visitMsg")} (${E(unit, "title")} - ${dname(unit.district)})\n${t("visitDate")}: ${when}`;
+    const msg = `${t("visitMsg")} (${E(unit, "title")} - ${dname(unit.district)})\n${t("visitDate")}: ${when}\n${t("photos")} https://mohamedsabryalkot.github.io/medad-units/#unit-${unit.id}`;
     window.open(`https://wa.me/${CONTACT_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
 
