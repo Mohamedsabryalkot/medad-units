@@ -200,8 +200,8 @@
     const pricesHtml = u.options
       ? `<div class="prices">${u.options.map(o => `<div><span>${o.label}</span><strong>${fmt(o.price)} ريال</strong></div>`).join("")}${u.note ? `<div class="fee">${u.note}</div>` : ""}</div>`
       : `<div class="prices">
-            <div><span>دفعة واحدة (سنوياً)</span><strong>${fmt(u.priceSinglePayment)} ريال</strong></div>
-            <div><span>دفعتين (سنوياً)</span><strong>${fmt(u.priceTwoPayments)} ريال</strong></div>
+            ${u.priceSinglePayment ? `<div><span>دفعة واحدة (سنوياً)</span><strong>${fmt(u.priceSinglePayment)} ريال</strong></div>` : ""}
+            ${u.priceTwoPayments ? `<div><span>دفعتين (سنوياً)</span><strong>${fmt(u.priceTwoPayments)} ريال</strong></div>` : ""}
             ${u.priceMonthly ? `<div><span>شهرياً</span><strong>${fmt(u.priceMonthly)} ريال</strong></div>` : ""}
             ${u.extraFees ? `<div class="fee">رسوم إضافية: ${fmt(u.extraFees)} ريال</div>` : ""}
           </div>`;
@@ -233,7 +233,7 @@
 
   function sortUnits(list, mode) {
     const arr = [...list];
-    const total = u => u.priceSinglePayment ?? (u.options ? u.options[0].price : 0);
+    const total = u => u.priceSinglePayment ?? (u.options ? u.options[0].price : (u.priceMonthly ?? 0));
     if (mode === "priceAsc") arr.sort((a, b) => total(a) - total(b));
     if (mode === "priceDesc") arr.sort((a, b) => total(b) - total(a));
     if (mode === "area") arr.sort((a, b) => b.area - a.area);
