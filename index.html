@@ -398,6 +398,11 @@
     lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLb();
   }
   document.addEventListener("click", e => {
+    // النقر على الخلفية الفارغة يفتح صورة خلفية الموقع
+    if (e.target === document.body || e.target.tagName === "MAIN") {
+      openLb(["photos/bg-building.jpg"], 0);
+      return;
+    }
     const img = e.target.closest("img");
     if (!img || lb.contains(img)) return;
     const scope = img.closest(".unit, .gallery");
