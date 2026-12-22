@@ -182,7 +182,8 @@
   const fmt = n => Number(n).toLocaleString("ar-SA");
 
   function waLink(unit) {
-    const msg = encodeURIComponent(`مهتم بهذه الوحدة (${unit.district})`);
+    const page = "https://mohamedsabryalkot.github.io/medad-units/";
+    const msg = encodeURIComponent(`مهتم بهذه الوحدة (${unit.title} - ${unit.district})\nصور الوحدة: ${page}#unit-${unit.id}`);
     return `https://wa.me/${CONTACT_PHONE}?text=${msg}`;
   }
 
@@ -207,7 +208,7 @@
           </div>`;
     const adBtn = u.adUrl ? `<a class="btn" href="${u.adUrl}" target="_blank" rel="noopener">الإعلان والصور</a>` : "";
     return `
-      <article class="unit">
+      <article class="unit" id="unit-${u.id}">
         ${img}
         ${gallery}
         <div class="unit-body">
@@ -311,6 +312,10 @@
     document.getElementById("footerWa").href =
       `https://wa.me/${CONTACT_PHONE}`;
     render();
+    if (location.hash) {
+      const el = document.getElementById(location.hash.slice(1));
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
   init();
 </script>
