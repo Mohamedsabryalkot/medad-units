@@ -188,6 +188,8 @@
   const DISTRICT_EN = { "الرياض": "Riyadh", "مكة": "Makkah" };
   let LANG = (() => { try { return localStorage.getItem("lang") || "ar"; } catch (e) { return "ar"; } })();
   const isAr = () => LANG === "ar";
+  // الحقل الإنجليزي من الجدول إن وُجد، وإلا العربي
+  const E = (u, k) => (!isAr() && u[k + "_en"]) || u[k];
   const t = k => I18N[LANG][k];
   const dname = d => isAr() ? d : (DISTRICT_EN[d] || d);
 
@@ -196,24 +198,24 @@
 
   function waLink(unit) {
     const page = "https://mohamedsabryalkot.github.io/medad-units/";
-    const msg = encodeURIComponent(`${t("waMsg")} (${unit.title} - ${dname(unit.district)})\n${t("photos")} ${page}#unit-${unit.id}`);
+    const msg = encodeURIComponent(`${t("waMsg")} (${E(unit, "title")} - ${dname(unit.district)})\n${t("photos")} ${page}#unit-${unit.id}`);
     return `https://wa.me/${CONTACT_PHONE}?text=${msg}`;
   }
 
   function card(u) {
     const cur = t("currency");
     const img = u.image
-      ? `<img src="${u.image}" alt="${u.title}" loading="lazy">`
+      ? `<img src="${u.image}" alt="${E(u, "title")}" loading="lazy">`
       : `<div class="noimg">${t("noImg")}</div>`;
-    const rooms = u.rooms ? `<div><dt>${t("rooms")}</dt><dd>${u.rooms}</dd></div>` : "";
-    const addr = u.address ? `<div style="grid-column:1/-1"><dt>${t("address")}</dt><dd>${u.address}</dd></div>` : "";
-    const pos = u.position ? `<div><dt>${t("position")}</dt><dd>${u.position}</dd></div>` : "";
-    const furn = u.furnishing ? `<div><dt>${t("furnishing")}</dt><dd>${u.furnishing}</dd></div>` : "";
+    const rooms = u.rooms ? `<div><dt>${t("rooms")}</dt><dd>${E(u, "rooms")}</dd></div>` : "";
+    const addr = u.address ? `<div style="grid-column:1/-1"><dt>${t("address")}</dt><dd>${E(u, "address")}</dd></div>` : "";
+    const pos = u.position ? `<div><dt>${t("position")}</dt><dd>${E(u, "position")}</dd></div>` : "";
+    const furn = u.furnishing ? `<div><dt>${t("furnishing")}</dt><dd>${E(u, "furnishing")}</dd></div>` : "";
     const gallery = u.gallery
       ? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px">${u.gallery.map(s => `<img src="${s}" alt="" loading="lazy" style="width:100%;height:90px;object-fit:cover;border-radius:6px">`).join("")}</div>`
       : "";
     const pricesHtml = u.options
-      ? `<div class="prices">${u.options.map(o => `<div><span>${o.label}</span><strong>${fmt(o.price)} ${cur}</strong></div>`).join("")}${u.note ? `<div class="fee">${u.note}</div>` : ""}</div>`
+      ? `<div class="prices">${u.options.map(o => `<div><span>${E(o, "label")}</span><strong>${fmt(o.price)} ${cur}</strong></div>`).join("")}${u.note ? `<div class="fee">${E(u, "note")}</div>` : ""}</div>`
       : `<div class="prices">
             ${u.priceSinglePayment ? `<div><span>${t("oneTime")}</span><strong>${fmt(u.priceSinglePayment)} ${cur}</strong></div>` : ""}
             ${u.priceTwoPayments ? `<div><span>${t("twoPay")}</span><strong>${fmt(u.priceTwoPayments)} ${cur}</strong></div>` : ""}
@@ -226,8 +228,8 @@
         ${img}
         ${gallery}
         <div class="unit-body">
-          <h2>${u.title}</h2>
-          ${u.license ? `<div class="license">${u.license}</div>` : ""}
+          <h2>${E(u, "title")}</h2>
+          ${u.license ? `<div class="license">${E(u, "license")}</div>` : ""}
           <dl class="facts">
             <div><dt>${t("district")}</dt><dd>${dname(u.district)}</dd></div>
             ${u.area ? `<div><dt>${t("area")}</dt><dd>${fmt(u.area)} ${t("sqm")}</dd></div>` : ""}
@@ -296,7 +298,7 @@
 
   // ==== قراءة الوحدات من Google Sheets (الجدول يجب أن يكون "أي شخص لديه الرابط ← عارض") ====
   const SHEET_ID = "1QirG2oJcg3N66MWdZ7MIL0Wm6ddlR2zuf_7w7FvHOdo";
-  const KEYS = ["id","title","district","address","rooms","area","position","furnishing","license","image","gallery","adUrl","mapUrl","priceSinglePayment","priceTwoPayments","priceMonthly","extraFees","o1l","o1p","o2l","o2p","o3l","o3p","note"];
+  const KEYS = ["id","title","district","address","rooms","area","position","furnishing","license","image","gallery","adUrl","mapUrl","priceSinglePayment","priceTwoPayments","priceMonthly","extraFees","o1l","o1p","o2l","o2p","o3l","o3p","note","title_en","address_en","rooms_en","position_en","furnishing_en","license_en","note_en","o1l_en","o2l_en","o3l_en"];
 
   async function loadFromSheet() {
     const r = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1`, { cache: "no-store" });
@@ -316,10 +318,13 @@
         gallery: o.gallery ? String(o.gallery).split(",").map(x => x.trim()).filter(Boolean) : undefined,
         priceSinglePayment: num(o.priceSinglePayment), priceTwoPayments: num(o.priceTwoPayments),
         priceMonthly: num(o.priceMonthly), extraFees: num(o.extraFees) || 0,
-        note: o.note ? String(o.note) : undefined
+        note: o.note ? String(o.note) : undefined,
+        title_en: String(o.title_en), address_en: String(o.address_en), rooms_en: String(o.rooms_en),
+        position_en: String(o.position_en), furnishing_en: String(o.furnishing_en),
+        license_en: String(o.license_en), note_en: String(o.note_en)
       };
-      const opts = [[o.o1l, o.o1p], [o.o2l, o.o2p], [o.o3l, o.o3p]]
-        .filter(([l]) => l !== "").map(([l, p]) => ({ label: String(l), price: Number(p) }));
+      const opts = [[o.o1l, o.o1p, o.o1l_en], [o.o2l, o.o2p, o.o2l_en], [o.o3l, o.o3p, o.o3l_en]]
+        .filter(([l]) => l !== "").map(([l, p, le]) => ({ label: String(l), label_en: String(le), price: Number(p) }));
       if (opts.length) unit.options = opts;
       return unit;
     }).filter(u => u.id && u.id !== "id");
