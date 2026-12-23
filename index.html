@@ -441,8 +441,8 @@
     list = sortUnits(list, s);
 
     document.getElementById("grid").innerHTML = list.map(card).join("");
-    // مرفقات المبنى تظهر فقط عند اختيار منطقة الرياض (المبنى الخاص بها)
-    document.getElementById("buildingSection").style.display = (d === "الرياض") ? "" : "none";
+    // مرافق المبنى مخفية بناءً على طلب المالك (لا تظهر مع استوديو حي العارض)
+    document.getElementById("buildingSection").style.display = "none";
     document.getElementById("empty").style.display = list.length ? "none" : "block";
     document.getElementById("summary").textContent = t("summary")(UNITS.length, LAST_UPDATE);
   }
