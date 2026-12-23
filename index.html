@@ -106,6 +106,7 @@
   .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center; z-index: 1000; }
   .lightbox.open { display: flex; }
   .lightbox img { max-width: 92vw; max-height: 86vh; object-fit: contain; border-radius: 8px; }
+  #lbImg { touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
   .lb-btn { position: absolute; background: rgba(255,255,255,.15); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 24px; cursor: pointer; }
   .lb-btn:hover { background: rgba(255,255,255,.3); }
   .lb-close { top: 16px; right: 16px; }
@@ -666,15 +667,51 @@
     const img = e.target.closest("img");
     if (!img || lb.contains(img)) return;
     track("photo_open");
-    const scope = img.closest(".unit, .gallery");
+    const scope = img.closest(".bld") || img.closest(".unit, .gallery");
     if (!scope) return;
-    const imgs = [...scope.querySelectorAll("img")].filter(i => i.getAttribute("src"));
+    const inBld = scope.classList.contains("bld");
+    const imgs = [...scope.querySelectorAll("img")].filter(i => i.getAttribute("src") && (inBld || !i.closest(".bld")));
     openLb(imgs.map(i => i.getAttribute("src")), Math.max(0, imgs.indexOf(img)));
   });
   document.getElementById("lbClose").addEventListener("click", closeLb);
   document.getElementById("lbPrev").addEventListener("click", () => stepLb(-1));
   document.getElementById("lbNext").addEventListener("click", () => stepLb(1));
   lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  // التنقل باللمس: سحب الصورة يميناً أو يساراً بالإصبع
+  let tX = 0, tY = 0, tDx = 0, tDrag = false;
+  lb.addEventListener("touchstart", e => {
+    if (e.touches.length !== 1) return;
+    tX = e.touches[0].clientX; tY = e.touches[0].clientY; tDx = 0; tDrag = false;
+    lbImg.style.transition = "none";
+  }, { passive: true });
+  lb.addEventListener("touchmove", e => {
+    const dx = e.touches[0].clientX - tX, dy = e.touches[0].clientY - tY;
+    if (!tDrag) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      tDrag = true;
+    }
+    tDx = dx;
+    lbImg.style.transform = `translateX(${dx}px)`;
+  }, { passive: true });
+  lb.addEventListener("touchend", () => {
+    if (!tDrag) return;
+    tDrag = false;
+    lbImg.style.transition = "transform .25s ease";
+    if (Math.abs(tDx) > 60 && lbList.length > 1) {
+      const dir = tDx < 0 ? 1 : -1;
+      lbImg.style.transform = `translateX(${-dir * window.innerWidth}px)`;
+      setTimeout(() => {
+        lbImg.style.transition = "none";
+        stepLb(dir);
+        lbImg.style.transform = `translateX(${dir * window.innerWidth}px)`;
+        void lbImg.offsetWidth;
+        lbImg.style.transition = "transform .25s ease";
+        lbImg.style.transform = "translateX(0)";
+      }, 250);
+    } else {
+      lbImg.style.transform = "translateX(0)";
+    }
+  });
   document.addEventListener("keydown", e => {
     if (!lb.classList.contains("open")) return;
     if (e.key === "Escape") closeLb();
