@@ -383,6 +383,10 @@
             ${yearlySave}
             ${u.extraFees ? `<div class="fee">${t("extra")}: ${fmt(u.extraFees)} ${cur}</div>` : ""}
           </div>`;
+    const hasBuilding = /غرفتان وصالة|استوديو/.test(u.rooms || "");
+    const bld = hasBuilding
+      ? `<div class="bld"><h3>${t("building")}</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">${[["building-gym.jpg","gym"],["building-games.jpg","games"],["building-parking.jpg","parking"],["building-corridor.jpg","corridor"],["building-office.jpg","office"]].map(([f,k]) => `<figure style="margin:0"><img src="photos/${f}" alt="${t(k)}" loading="lazy" style="width:100%;height:80px;object-fit:cover;border-radius:6px"><figcaption style="font-size:.8rem">${t(k)}</figcaption></figure>`).join("")}</div></div>`
+      : "";
     const today = new Date().toISOString().slice(0, 10);
     const visitBox = `<div class="visit" hidden data-id="${u.id}">
             <label>${t("visitDate")}<input type="date" class="v-date" min="${today}"></label>
@@ -408,6 +412,7 @@
             ${addr}
           </dl>
           ${pricesHtml}
+          ${bld}
           <div class="actions">
             ${adBtn}
             <button type="button" class="btn share-btn" data-id="${u.id}">${t("share")}</button>
@@ -441,9 +446,8 @@
     list = sortUnits(list, s);
 
     document.getElementById("grid").innerHTML = list.map(card).join("");
-    // مرافق المبنى تظهر فقط مع وحدات "غرفتان وصالة" و"استوديو" (لا تظهر مع استديو حي العارض)
-    const showBuilding = list.some(u => /غرفتان وصالة|استوديو/.test(u.rooms || ""));
-    document.getElementById("buildingSection").style.display = showBuilding ? "" : "none";
+    // مرافق المبنى تظهر داخل بطاقة الوحدات "غرفتان وصالة" و"استوديو" فقط، والقسم المستقل مخفي
+    document.getElementById("buildingSection").style.display = "none";
     document.getElementById("empty").style.display = list.length ? "none" : "block";
     document.getElementById("summary").textContent = t("summary")(UNITS.length, LAST_UPDATE);
   }
