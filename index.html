@@ -200,14 +200,6 @@
       <span data-i18n="brand">مداد السكن</span>
     </div>
     <div class="hdr-tools">
-      <select id="fontSel" aria-label="الخط">
-        <option value="Tajawal">Tajawal</option>
-        <option value="Cairo">Cairo</option>
-        <option value="Almarai">Almarai</option>
-        <option value="system">System</option>
-      </select>
-      <button type="button" class="lang" id="sizeDown" aria-label="تصغير الخط">A−</button>
-      <button type="button" class="lang" id="sizeUp" aria-label="تكبير الخط">A+</button>
       <button type="button" class="lang" id="langBtn">EN</button>
     </div>
   </div>
@@ -360,7 +352,6 @@
     const root = document.documentElement;
     root.style.setProperty("--font", FONT === "system" ? "system-ui" : `"${FONT}"`);
     root.style.fontSize = SIZES[SIZE_IDX] + "%";
-    document.getElementById("fontSel").value = FONT;
   }
   let CMP = new Set();
   // حالة الوحدة: يقبل الإنجليزية أو العربية من الجدول
@@ -557,9 +548,6 @@
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     document.getElementById("langBtn").textContent = t("langBtn");
-    document.getElementById("sizeDown").title = t("smaller");
-    document.getElementById("sizeUp").title = t("larger");
-    document.getElementById("fontSel").title = t("font");
     buildDistricts();
     buildRooms();
     updateCmpBar();
@@ -603,17 +591,7 @@
   }
 
   async function init() {
-    loadDisplayPrefs();
     applyDisplay();
-    document.getElementById("fontSel").addEventListener("change", e => {
-      FONT = e.target.value; applyDisplay(); saveDisplayPrefs();
-    });
-    document.getElementById("sizeDown").addEventListener("click", () => {
-      SIZE_IDX = Math.max(0, SIZE_IDX - 1); applyDisplay(); saveDisplayPrefs();
-    });
-    document.getElementById("sizeUp").addEventListener("click", () => {
-      SIZE_IDX = Math.min(SIZES.length - 1, SIZE_IDX + 1); applyDisplay(); saveDisplayPrefs();
-    });
     try {
       UNITS = await loadFromSheet();
     } catch (e) {
