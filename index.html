@@ -381,6 +381,8 @@
     if (!v) return null;
     const m = /^Date\((\d+),(\d+),(\d+)\)$/.exec(v);
     if (m) return new Date(+m[1], +m[2], +m[3]);
+    const dmy = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);
+    if (dmy) return new Date(+dmy[3], +dmy[2] - 1, +dmy[1]);
     const d = new Date(v);
     return isNaN(d) ? null : d;
   }
