@@ -180,6 +180,7 @@
   .unit .btn.wa { background: #25d366; border-color: #25d366; color: #fff; }
   .unit .visit { border-top-color: var(--border); }
   .unit .visit input { background: #fff; color: #1d2733; border-color: var(--border); }
+  .brand { cursor: pointer; }
   .avail-only { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 15px; color: #f3d77a; cursor: pointer; }
   .avail-only input { width: 18px; height: 18px; accent-color: #d4a941; }
   .ticker { overflow: hidden; background: #1f3a34; color: #fff; white-space: nowrap; }
@@ -697,6 +698,18 @@
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && document.getElementById("cmpModal").classList.contains("open")) closeCmp();
   });
+  // الضغط على الشعار يعيد الصفحة إلى حالتها الأولى
+  document.querySelector(".brand").addEventListener("click", () => {
+    document.getElementById("search").value = "";
+    document.getElementById("district").value = "";
+    document.getElementById("rooms").value = "";
+    document.getElementById("sort").value = "default";
+    document.getElementById("availOnly").checked = false;
+    document.getElementById("favOnly").checked = false;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
   document.addEventListener("click", e => {
     const fb = e.target.closest(".fav-btn");
     if (fb) {
