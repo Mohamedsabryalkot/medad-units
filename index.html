@@ -121,6 +121,7 @@
   .cmp { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); cursor: pointer; }
   .badge { display: inline-block; align-self: flex-start; font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
   .badge.available { background: #e7f6ec; color: #1d6b35; }
+  .badge.count { background: #eef2f5; color: #1d2733; }
   .badge.reserved { background: #fbe9e7; color: #9b2c1c; }
   .cmp-bar { position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; display: none; align-items: center; gap: 10px; z-index: 900; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
   .cmp-bar.show { display: flex; }
@@ -381,6 +382,8 @@
     const yearlySave = (u.priceMonthly && u.priceSinglePayment)
       ? `<div class="fee">${t("yearly")}: ${fmt(u.priceMonthly * 12)} ${cur}${u.priceMonthly * 12 > u.priceSinglePayment ? ` · ${t("saveVs")} ${fmt(u.priceMonthly * 12 - u.priceSinglePayment)} ${cur}` : ""}</div>`
       : "";
+    const photoCount = new Set([u.image, ...(u.gallery || [])].filter(Boolean)).size;
+    const countBadge = photoCount ? `<span class="badge count">📷 ${photoCount}</span>` : "";
     const img = u.image
       ? `<img src="${u.image}" alt="${E(u, "title")}" loading="lazy">`
       : `<div class="noimg">${t("noImg")}</div>`;
@@ -416,7 +419,7 @@
         ${img}
         ${gallery}
         <div class="unit-body">
-          ${st}
+          ${st}${countBadge}
           <label class="cmp"><input type="checkbox" class="cmp-chk" data-id="${u.id}"${CMP.has(String(u.id)) ? " checked" : ""}> ${t("compare")}</label>
           <h2>${E(u, "title")}</h2>
           ${u.license ? `<div class="license">${E(u, "license")}</div>` : ""}
