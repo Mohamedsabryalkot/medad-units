@@ -121,6 +121,7 @@
   .cmp { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); cursor: pointer; }
   .badge { display: inline-block; align-self: flex-start; font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
   .badge.available { background: #e7f6ec; color: #1d6b35; }
+  .badge.offer { background: #fde8e8; color: #9b2c1c; }
   .badge.count { background: #eef2f5; color: #1d2733; }
   .badge.reserved { background: #fbe9e7; color: #9b2c1c; }
   .cmp-bar { position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; display: none; align-items: center; gap: 10px; z-index: 900; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
@@ -334,8 +335,8 @@
 
   // ==== الترجمة ====
   const I18N = {
-    ar: { title: "الوحدات المتاحة للتأجير", search: "ابحث باسم الوحدة أو الحي", allDistricts: "كل الأحياء", sortDefault: "الترتيب الافتراضي", sortAsc: "السعر: من الأقل", sortDesc: "السعر: من الأعلى", sortArea: "المساحة: من الأكبر", empty: "لا توجد وحدات مطابقة للبحث.", building: "مرافق المبنى", gym: "الصالة الرياضية", games: "صالة الألعاب", parking: "موقف السيارات", corridor: "الممر", office: "المكتب", footer: "مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة", wa: "💬 تواصل عبر واتساب", brand: "مداد السكن", availOnly: "المتاحة فقط", allRooms: "كل الغرف", ticker: "مداد السكن للتطوير العقاري",district: "الحي", area: "المساحة", position: "الموقع", furnishing: "التجهيز", rooms: "عدد الغرف", address: "العنوان", oneTime: "دفعة واحدة (سنوياً)", visit: "تحديد موعد للمعاينة", visitDate: "التاريخ", visitTime: "الوقت", visitSend: "إرسال الموعد عبر واتساب", visitMsg: "أرغب بمعاينة هذه الوحدة", twoPay: "دفعتين (سنوياً)", monthly: "شهرياً", extra: "رسوم إضافية", ad: "الإعلان والصور", map: "الموقع على الخريطة", whatsapp: "واتساب", noImg: "لا توجد صورة بعد", currency: "ريال", sqm: "م²", waMsg: "مهتم بهذه الوحدة", photos: "صور الوحدة:", langBtn: "EN", font: "الخط", share: "مشاركة", copied: "تم النسخ", compare: "قارن", yearly: "الدفع الشهري لمدة سنة", saveVs: "توفير", st_available: "متاحة", st_reserved: "محجوزة", cmpOpen: "عرض المقارنة", cmpClear: "مسح", cmpTitle: "مقارنة الوحدات", cmpCount: n => `${n} وحدات محددة`, cmpMax: "يمكن مقارنة ثلاث وحدات كحد أقصى", options: "الخيارات", smaller: "تصغير الخط", larger: "تكبير الخط", summary: (n, d) => `${n} وحدة · آخر تحديث ${d}` },
-    en: { title: "Available Units for Rent", search: "Search by unit name or district", allDistricts: "All districts", sortDefault: "Default order", sortAsc: "Price: low to high", sortDesc: "Price: high to low", sortArea: "Area: largest first", empty: "No units match your search.", building: "Building amenities", gym: "Gym", games: "Games room", parking: "Parking", corridor: "Corridor", office: "Office", footer: "Medad Alskan for Real Estate Development & Investment. All rights reserved.", wa: "💬 Contact on WhatsApp", brand: "Medad Alskan", availOnly: "Available only", allRooms: "All room types", ticker: "Medad Alskan for Real Estate Development",district: "District", area: "Area", position: "Position", furnishing: "Furnishing", rooms: "Rooms", address: "Address", oneTime: "One payment (yearly)", visit: "Book a viewing", visitDate: "Date", visitTime: "Time", visitSend: "Send via WhatsApp", visitMsg: "I would like to view this unit", twoPay: "Two payments (yearly)", monthly: "Monthly", extra: "Extra fees", ad: "Listing & photos", map: "View on map", whatsapp: "WhatsApp", noImg: "No photo yet", currency: "SAR", sqm: "m²", waMsg: "I'm interested in this unit", photos: "Unit photos:", langBtn: "عربي", font: "Font", share: "Share", copied: "Copied", compare: "Compare", yearly: "Monthly for one year", saveVs: "Save", st_available: "Available", st_reserved: "Reserved", cmpOpen: "View comparison", cmpClear: "Clear", cmpTitle: "Compare units", cmpCount: n => `${n} selected`, cmpMax: "You can compare up to 3 units", options: "Options", smaller: "Smaller text", larger: "Larger text", summary: (n, d) => `${n} units · last updated ${d}` }
+    ar: { title: "الوحدات المتاحة للتأجير", search: "ابحث باسم الوحدة أو الحي", allDistricts: "كل الأحياء", sortDefault: "الترتيب الافتراضي", sortAsc: "السعر: من الأقل", sortDesc: "السعر: من الأعلى", sortArea: "المساحة: من الأكبر", empty: "لا توجد وحدات مطابقة للبحث.", building: "مرافق المبنى", gym: "الصالة الرياضية", games: "صالة الألعاب", parking: "موقف السيارات", corridor: "الممر", office: "المكتب", footer: "مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة", wa: "💬 تواصل عبر واتساب", brand: "مداد السكن", availOnly: "المتاحة فقط", allRooms: "كل الغرف", discount: "خصم", offerUntil: "ينتهي العرض في", ticker: "مداد السكن للتطوير العقاري",district: "الحي", area: "المساحة", position: "الموقع", furnishing: "التجهيز", rooms: "عدد الغرف", address: "العنوان", oneTime: "دفعة واحدة (سنوياً)", visit: "تحديد موعد للمعاينة", visitDate: "التاريخ", visitTime: "الوقت", visitSend: "إرسال الموعد عبر واتساب", visitMsg: "أرغب بمعاينة هذه الوحدة", twoPay: "دفعتين (سنوياً)", monthly: "شهرياً", extra: "رسوم إضافية", ad: "الإعلان والصور", map: "الموقع على الخريطة", whatsapp: "واتساب", noImg: "لا توجد صورة بعد", currency: "ريال", sqm: "م²", waMsg: "مهتم بهذه الوحدة", photos: "صور الوحدة:", langBtn: "EN", font: "الخط", share: "مشاركة", copied: "تم النسخ", compare: "قارن", yearly: "الدفع الشهري لمدة سنة", saveVs: "توفير", st_available: "متاحة", st_reserved: "محجوزة", cmpOpen: "عرض المقارنة", cmpClear: "مسح", cmpTitle: "مقارنة الوحدات", cmpCount: n => `${n} وحدات محددة`, cmpMax: "يمكن مقارنة ثلاث وحدات كحد أقصى", options: "الخيارات", smaller: "تصغير الخط", larger: "تكبير الخط", summary: (n, d) => `${n} وحدة · آخر تحديث ${d}` },
+    en: { title: "Available Units for Rent", search: "Search by unit name or district", allDistricts: "All districts", sortDefault: "Default order", sortAsc: "Price: low to high", sortDesc: "Price: high to low", sortArea: "Area: largest first", empty: "No units match your search.", building: "Building amenities", gym: "Gym", games: "Games room", parking: "Parking", corridor: "Corridor", office: "Office", footer: "Medad Alskan for Real Estate Development & Investment. All rights reserved.", wa: "💬 Contact on WhatsApp", brand: "Medad Alskan", availOnly: "Available only", allRooms: "All room types", discount: "Discount", offerUntil: "Offer ends on", ticker: "Medad Alskan for Real Estate Development",district: "District", area: "Area", position: "Position", furnishing: "Furnishing", rooms: "Rooms", address: "Address", oneTime: "One payment (yearly)", visit: "Book a viewing", visitDate: "Date", visitTime: "Time", visitSend: "Send via WhatsApp", visitMsg: "I would like to view this unit", twoPay: "Two payments (yearly)", monthly: "Monthly", extra: "Extra fees", ad: "Listing & photos", map: "View on map", whatsapp: "WhatsApp", noImg: "No photo yet", currency: "SAR", sqm: "m²", waMsg: "I'm interested in this unit", photos: "Unit photos:", langBtn: "عربي", font: "Font", share: "Share", copied: "Copied", compare: "Compare", yearly: "Monthly for one year", saveVs: "Save", st_available: "Available", st_reserved: "Reserved", cmpOpen: "View comparison", cmpClear: "Clear", cmpTitle: "Compare units", cmpCount: n => `${n} selected`, cmpMax: "You can compare up to 3 units", options: "Options", smaller: "Smaller text", larger: "Larger text", summary: (n, d) => `${n} units · last updated ${d}` }
   };
   const SIZES = [90, 100, 115, 130];
   let FONT = "Tajawal", SIZE_IDX = 1;
@@ -375,6 +376,21 @@
     return `https://wa.me/${CONTACT_PHONE}?text=${msg}`;
   }
 
+  // عرض الخصم: سعر الدفعة الواحدة مخفّض، وغير منتهٍ إن كان له تاريخ انتهاء
+  function parseSheetDate(v) {
+    if (!v) return null;
+    const m = /^Date\((\d+),(\d+),(\d+)\)$/.exec(v);
+    if (m) return new Date(+m[1], +m[2], +m[3]);
+    const d = new Date(v);
+    return isNaN(d) ? null : d;
+  }
+  function activeOffer(u) {
+    if (!u.discountPrice || !u.priceSinglePayment || u.discountPrice >= u.priceSinglePayment) return null;
+    const until = parseSheetDate(u.discountUntil);
+    if (until) { const end = new Date(until); end.setHours(23, 59, 59); if (end < new Date()) return null; }
+    return { pct: Math.round((1 - u.discountPrice / u.priceSinglePayment) * 100), until };
+  }
+
   function card(u) {
     const cur = t("currency");
     const st = (u.status === "available" || u.status === "reserved")
@@ -384,6 +400,8 @@
       : "";
     const photoCount = new Set([u.image, ...(u.gallery || [])].filter(Boolean)).size;
     const countBadge = photoCount ? `<span class="badge count">📷 ${photoCount}</span>` : "";
+    const offer = activeOffer(u);
+    const offerBadge = offer ? `<span class="badge offer">${t("discount")} ${offer.pct}%</span>` : "";
     const img = u.image
       ? `<img src="${u.image}" alt="${E(u, "title")}" loading="lazy">`
       : `<div class="noimg">${t("noImg")}</div>`;
@@ -397,7 +415,9 @@
     const pricesHtml = u.options
       ? `<div class="prices">${u.options.map(o => `<div><span>${E(o, "label")}</span><strong>${fmt(o.price)} ${cur}</strong></div>`).join("")}${u.note ? `<div class="fee">${E(u, "note")}</div>` : ""}</div>`
       : `<div class="prices">
-            ${u.priceSinglePayment ? `<div><span>${t("oneTime")}</span><strong>${fmt(u.priceSinglePayment)} ${cur}</strong></div>` : ""}
+            ${u.priceSinglePayment ? (() => { const o = activeOffer(u); return o
+              ? `<div><span>${t("oneTime")}</span><strong><s>${fmt(u.priceSinglePayment)}</s> ${fmt(u.discountPrice)} ${cur}</strong></div><div class="fee">${t("discount")} ${o.pct}%${o.until ? ` · ${t("offerUntil")} ${o.until.toLocaleDateString(isAr() ? "ar-SA" : "en-US")}` : ""}</div>`
+              : `<div><span>${t("oneTime")}</span><strong>${fmt(u.priceSinglePayment)} ${cur}</strong></div>`; })() : ""}
             ${u.priceTwoPayments ? `<div><span>${t("twoPay")}</span><strong>${fmt(u.priceTwoPayments)} ${cur}</strong></div>` : ""}
             ${u.priceMonthly ? `<div><span>${t("monthly")}</span><strong>${fmt(u.priceMonthly)} ${cur}</strong></div>` : ""}
             ${yearlySave}
@@ -419,7 +439,7 @@
         ${img}
         ${gallery}
         <div class="unit-body">
-          ${st}${countBadge}
+          ${st}${offerBadge}${countBadge}
           <label class="cmp"><input type="checkbox" class="cmp-chk" data-id="${u.id}"${CMP.has(String(u.id)) ? " checked" : ""}> ${t("compare")}</label>
           <h2>${E(u, "title")}</h2>
           ${u.license ? `<div class="license">${E(u, "license")}</div>` : ""}
@@ -517,7 +537,7 @@
 
   // ==== قراءة الوحدات من Google Sheets (الجدول يجب أن يكون "أي شخص لديه الرابط ← عارض") ====
   const SHEET_ID = "1QirG2oJcg3N66MWdZ7MIL0Wm6ddlR2zuf_7w7FvHOdo";
-  const KEYS = ["id","title","district","address","rooms","area","position","furnishing","license","image","gallery","adUrl","mapUrl","priceSinglePayment","priceTwoPayments","priceMonthly","extraFees","o1l","o1p","o2l","o2p","o3l","o3p","note","title_en","address_en","rooms_en","position_en","furnishing_en","license_en","note_en","o1l_en","o2l_en","o3l_en","status"];
+  const KEYS = ["id","title","district","address","rooms","area","position","furnishing","license","image","gallery","adUrl","mapUrl","priceSinglePayment","priceTwoPayments","priceMonthly","extraFees","o1l","o1p","o2l","o2p","o3l","o3p","note","title_en","address_en","rooms_en","position_en","furnishing_en","license_en","note_en","o1l_en","o2l_en","o3l_en","status","discount_price","discount_until"];
 
   async function loadFromSheet() {
     const r = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1`, { cache: "no-store" });
@@ -535,7 +555,7 @@
         image: String(o.image), adUrl: String(o.adUrl),
         mapUrl: String(o.mapUrl) || `https://www.google.com/maps/search/${encodeURIComponent(o.address)}`,
         gallery: o.gallery ? String(o.gallery).split(",").map(x => x.trim()).filter(Boolean) : undefined,
-        priceSinglePayment: num(o.priceSinglePayment), priceTwoPayments: num(o.priceTwoPayments),
+        priceSinglePayment: num(o.priceSinglePayment), discountPrice: num(o.discount_price), discountUntil: String(o.discount_until || ""), priceTwoPayments: num(o.priceTwoPayments),
         priceMonthly: num(o.priceMonthly), extraFees: num(o.extraFees) || 0,
         note: o.note ? String(o.note) : undefined,
         title_en: String(o.title_en), address_en: String(o.address_en), rooms_en: String(o.rooms_en),
