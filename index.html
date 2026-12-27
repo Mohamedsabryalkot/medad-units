@@ -121,6 +121,10 @@
   .cmp { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); cursor: pointer; }
   .badge { display: inline-block; align-self: flex-start; font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
   .badge.available { background: #e7f6ec; color: #1d6b35; }
+  .fav-btn.on { color: #c0392b; }
+  .reviews { margin-top: 10px; }
+  .reviews h4 { margin: 0 0 6px; font-size: 15px; }
+  .reviews blockquote { margin: 6px 0; padding: 8px 12px; border-inline-start: 3px solid #d4a941; background: #faf6ea; border-radius: 8px; font-size: 14px; }
   .badge.offer { background: #fde8e8; color: #9b2c1c; }
   .badge.count { background: #eef2f5; color: #1d2733; }
   .badge.reserved { background: #fbe9e7; color: #9b2c1c; }
@@ -229,6 +233,7 @@
     </select>
     <select id="rooms"><option value="" data-i18n="allRooms">كل الغرف</option></select>
     <label class="avail-only"><input type="checkbox" id="availOnly"> <span data-i18n="availOnly">المتاحة فقط</span></label>
+    <label class="avail-only"><input type="checkbox" id="favOnly"> <span data-i18n="favOnly">المفضلة فقط</span></label>
   </div>
 
   <div class="grid" id="grid"></div>
@@ -335,8 +340,8 @@
 
   // ==== الترجمة ====
   const I18N = {
-    ar: { title: "الوحدات المتاحة للتأجير", search: "ابحث باسم الوحدة أو الحي", allDistricts: "كل الأحياء", sortDefault: "الترتيب الافتراضي", sortAsc: "السعر: من الأقل", sortDesc: "السعر: من الأعلى", sortArea: "المساحة: من الأكبر", empty: "لا توجد وحدات مطابقة للبحث.", building: "مرافق المبنى", gym: "الصالة الرياضية", games: "صالة الألعاب", parking: "موقف السيارات", corridor: "الممر", office: "المكتب", footer: "مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة", wa: "💬 تواصل عبر واتساب", brand: "مداد السكن", availOnly: "المتاحة فقط", allRooms: "كل الغرف", discount: "خصم", offerUntil: "ينتهي العرض في", ticker: "مداد السكن للتطوير العقاري",district: "الحي", area: "المساحة", position: "الموقع", furnishing: "التجهيز", rooms: "عدد الغرف", address: "العنوان", oneTime: "دفعة واحدة (سنوياً)", visit: "تحديد موعد للمعاينة", visitDate: "التاريخ", visitTime: "الوقت", visitSend: "إرسال الموعد عبر واتساب", visitMsg: "أرغب بمعاينة هذه الوحدة", twoPay: "دفعتين (سنوياً)", monthly: "شهرياً", extra: "رسوم إضافية", ad: "الإعلان والصور", map: "الموقع على الخريطة", whatsapp: "واتساب", noImg: "لا توجد صورة بعد", currency: "ريال", sqm: "م²", waMsg: "مهتم بهذه الوحدة", photos: "صور الوحدة:", langBtn: "EN", font: "الخط", share: "مشاركة", copied: "تم النسخ", compare: "قارن", yearly: "الدفع الشهري لمدة سنة", saveVs: "توفير", st_available: "متاحة", st_reserved: "محجوزة", cmpOpen: "عرض المقارنة", cmpClear: "مسح", cmpTitle: "مقارنة الوحدات", cmpCount: n => `${n} وحدات محددة`, cmpMax: "يمكن مقارنة ثلاث وحدات كحد أقصى", options: "الخيارات", smaller: "تصغير الخط", larger: "تكبير الخط", summary: (n, d) => `${n} وحدة · آخر تحديث ${d}` },
-    en: { title: "Available Units for Rent", search: "Search by unit name or district", allDistricts: "All districts", sortDefault: "Default order", sortAsc: "Price: low to high", sortDesc: "Price: high to low", sortArea: "Area: largest first", empty: "No units match your search.", building: "Building amenities", gym: "Gym", games: "Games room", parking: "Parking", corridor: "Corridor", office: "Office", footer: "Medad Alskan for Real Estate Development & Investment. All rights reserved.", wa: "💬 Contact on WhatsApp", brand: "Medad Alskan", availOnly: "Available only", allRooms: "All room types", discount: "Discount", offerUntil: "Offer ends on", ticker: "Medad Alskan for Real Estate Development",district: "District", area: "Area", position: "Position", furnishing: "Furnishing", rooms: "Rooms", address: "Address", oneTime: "One payment (yearly)", visit: "Book a viewing", visitDate: "Date", visitTime: "Time", visitSend: "Send via WhatsApp", visitMsg: "I would like to view this unit", twoPay: "Two payments (yearly)", monthly: "Monthly", extra: "Extra fees", ad: "Listing & photos", map: "View on map", whatsapp: "WhatsApp", noImg: "No photo yet", currency: "SAR", sqm: "m²", waMsg: "I'm interested in this unit", photos: "Unit photos:", langBtn: "عربي", font: "Font", share: "Share", copied: "Copied", compare: "Compare", yearly: "Monthly for one year", saveVs: "Save", st_available: "Available", st_reserved: "Reserved", cmpOpen: "View comparison", cmpClear: "Clear", cmpTitle: "Compare units", cmpCount: n => `${n} selected`, cmpMax: "You can compare up to 3 units", options: "Options", smaller: "Smaller text", larger: "Larger text", summary: (n, d) => `${n} units · last updated ${d}` }
+    ar: { title: "الوحدات المتاحة للتأجير", search: "ابحث باسم الوحدة أو الحي", allDistricts: "كل الأحياء", sortDefault: "الترتيب الافتراضي", sortAsc: "السعر: من الأقل", sortDesc: "السعر: من الأعلى", sortArea: "المساحة: من الأكبر", empty: "لا توجد وحدات مطابقة للبحث.", building: "مرافق المبنى", gym: "الصالة الرياضية", games: "صالة الألعاب", parking: "موقف السيارات", corridor: "الممر", office: "المكتب", footer: "مداد السكن للتطوير والاستثمار العقاري — جميع الحقوق محفوظة", wa: "💬 تواصل عبر واتساب", brand: "مداد السكن", availOnly: "المتاحة فقط", allRooms: "كل الغرف", fav: "حفظ", favOnly: "المفضلة فقط", nearby: "قريب من", reviewsTitle: "آراء المستأجرين", discount: "خصم", offerUntil: "ينتهي العرض في", ticker: "مداد السكن للتطوير العقاري",district: "الحي", area: "المساحة", position: "الموقع", furnishing: "التجهيز", rooms: "عدد الغرف", address: "العنوان", oneTime: "دفعة واحدة (سنوياً)", visit: "تحديد موعد للمعاينة", visitDate: "التاريخ", visitTime: "الوقت", visitSend: "إرسال الموعد عبر واتساب", visitMsg: "أرغب بمعاينة هذه الوحدة", twoPay: "دفعتين (سنوياً)", monthly: "شهرياً", extra: "رسوم إضافية", ad: "الإعلان والصور", map: "الموقع على الخريطة", whatsapp: "واتساب", noImg: "لا توجد صورة بعد", currency: "ريال", sqm: "م²", waMsg: "مهتم بهذه الوحدة", photos: "صور الوحدة:", langBtn: "EN", font: "الخط", share: "مشاركة", copied: "تم النسخ", compare: "قارن", yearly: "الدفع الشهري لمدة سنة", saveVs: "توفير", st_available: "متاحة", st_reserved: "محجوزة", cmpOpen: "عرض المقارنة", cmpClear: "مسح", cmpTitle: "مقارنة الوحدات", cmpCount: n => `${n} وحدات محددة`, cmpMax: "يمكن مقارنة ثلاث وحدات كحد أقصى", options: "الخيارات", smaller: "تصغير الخط", larger: "تكبير الخط", summary: (n, d) => `${n} وحدة · آخر تحديث ${d}` },
+    en: { title: "Available Units for Rent", search: "Search by unit name or district", allDistricts: "All districts", sortDefault: "Default order", sortAsc: "Price: low to high", sortDesc: "Price: high to low", sortArea: "Area: largest first", empty: "No units match your search.", building: "Building amenities", gym: "Gym", games: "Games room", parking: "Parking", corridor: "Corridor", office: "Office", footer: "Medad Alskan for Real Estate Development & Investment. All rights reserved.", wa: "💬 Contact on WhatsApp", brand: "Medad Alskan", availOnly: "Available only", allRooms: "All room types", fav: "Save", favOnly: "Saved only", nearby: "Nearby", reviewsTitle: "Tenant reviews", discount: "Discount", offerUntil: "Offer ends on", ticker: "Medad Alskan for Real Estate Development",district: "District", area: "Area", position: "Position", furnishing: "Furnishing", rooms: "Rooms", address: "Address", oneTime: "One payment (yearly)", visit: "Book a viewing", visitDate: "Date", visitTime: "Time", visitSend: "Send via WhatsApp", visitMsg: "I would like to view this unit", twoPay: "Two payments (yearly)", monthly: "Monthly", extra: "Extra fees", ad: "Listing & photos", map: "View on map", whatsapp: "WhatsApp", noImg: "No photo yet", currency: "SAR", sqm: "m²", waMsg: "I'm interested in this unit", photos: "Unit photos:", langBtn: "عربي", font: "Font", share: "Share", copied: "Copied", compare: "Compare", yearly: "Monthly for one year", saveVs: "Save", st_available: "Available", st_reserved: "Reserved", cmpOpen: "View comparison", cmpClear: "Clear", cmpTitle: "Compare units", cmpCount: n => `${n} selected`, cmpMax: "You can compare up to 3 units", options: "Options", smaller: "Smaller text", larger: "Larger text", summary: (n, d) => `${n} units · last updated ${d}` }
   };
   const SIZES = [90, 100, 115, 130];
   let FONT = "Tajawal", SIZE_IDX = 1;
@@ -376,6 +381,12 @@
     return `https://wa.me/${CONTACT_PHONE}?text=${msg}`;
   }
 
+  // المفضلة تُحفظ في متصفح الزائر
+  const FAV_KEY = "medad-fav";
+  function favs() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (e) { return []; } }
+  function saveFavs(list) { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (e) {} }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
   // عرض الخصم: سعر الدفعة الواحدة مخفّض، وغير منتهٍ إن كان له تاريخ انتهاء
   function parseSheetDate(v) {
     if (!v) return null;
@@ -409,6 +420,11 @@
       : `<div class="noimg">${t("noImg")}</div>`;
     const rooms = u.rooms ? `<div><dt>${t("rooms")}</dt><dd>${E(u, "rooms")}</dd></div>` : "";
     const addr = u.address ? `<div style="grid-column:1/-1"><dt>${t("address")}</dt><dd>${E(u, "address")}</dd></div>` : "";
+    const nearbyHtml = u.nearby ? `<div style="grid-column:1/-1"><dt>${t("nearby")}</dt><dd>${esc(u.nearby)}</dd></div>` : "";
+    const reviewsHtml = u.reviews
+      ? `<div class="reviews"><h4>${t("reviewsTitle")}</h4>${u.reviews.split("|").map(r => r.trim()).filter(Boolean).map(r => `<blockquote>${esc(r)}</blockquote>`).join("")}</div>`
+      : "";
+    const isFav = favs().includes(String(u.id));
     const pos = u.position ? `<div><dt>${t("position")}</dt><dd>${E(u, "position")}</dd></div>` : "";
     const furn = u.furnishing ? `<div><dt>${t("furnishing")}</dt><dd>${E(u, "furnishing")}</dd></div>` : "";
     const gallery = u.gallery
@@ -452,12 +468,15 @@
             ${furn}
             ${rooms}
             ${addr}
+            ${nearbyHtml}
           </dl>
           ${pricesHtml}
           ${bld}
+          ${reviewsHtml}
           <div class="actions">
             ${adBtn}
             <button type="button" class="btn share-btn" data-id="${u.id}">${t("share")}</button>
+            <button type="button" class="btn fav-btn${isFav ? " on" : ""}" data-id="${u.id}" aria-pressed="${isFav}">${isFav ? "♥" : "♡"} ${t("fav")}</button>
             <button type="button" class="btn v-toggle">${t("visit")}</button>
             <a class="btn" href="${u.mapUrl}" target="_blank" rel="noopener">${t("map")}</a>
             <a class="btn wa" href="${waLink(u)}" target="_blank" rel="noopener">${t("whatsapp")}</a>
@@ -481,10 +500,12 @@
     const d = document.getElementById("district").value;
     const s = document.getElementById("sort").value;
     const av = document.getElementById("availOnly").checked;
+    const fo = document.getElementById("favOnly").checked;
     const rm = document.getElementById("rooms").value;
 
     let list = UNITS.filter(u =>
       (!av || u.status !== "reserved") &&
+      (!fo || favs().includes(String(u.id))) &&
       (!rm || u.rooms === rm) &&
       (!d || u.district === d) &&
       (!q || u.title.includes(q) || u.district.includes(q) || u.id.includes(q))
@@ -539,7 +560,7 @@
 
   // ==== قراءة الوحدات من Google Sheets (الجدول يجب أن يكون "أي شخص لديه الرابط ← عارض") ====
   const SHEET_ID = "1QirG2oJcg3N66MWdZ7MIL0Wm6ddlR2zuf_7w7FvHOdo";
-  const KEYS = ["id","title","district","address","rooms","area","position","furnishing","license","image","gallery","adUrl","mapUrl","priceSinglePayment","priceTwoPayments","priceMonthly","extraFees","o1l","o1p","o2l","o2p","o3l","o3p","note","title_en","address_en","rooms_en","position_en","furnishing_en","license_en","note_en","o1l_en","o2l_en","o3l_en","status","discount_price","discount_until"];
+  const KEYS = ["id","title","district","address","rooms","area","position","furnishing","license","image","gallery","adUrl","mapUrl","priceSinglePayment","priceTwoPayments","priceMonthly","extraFees","o1l","o1p","o2l","o2p","o3l","o3p","note","title_en","address_en","rooms_en","position_en","furnishing_en","license_en","note_en","o1l_en","o2l_en","o3l_en","status","discount_price","discount_until","nearby","reviews"];
 
   async function loadFromSheet() {
     const r = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1`, { cache: "no-store" });
@@ -557,7 +578,7 @@
         image: String(o.image), adUrl: String(o.adUrl),
         mapUrl: String(o.mapUrl) || `https://www.google.com/maps/search/${encodeURIComponent(o.address)}`,
         gallery: o.gallery ? String(o.gallery).split(",").map(x => x.trim()).filter(Boolean) : undefined,
-        priceSinglePayment: num(o.priceSinglePayment), discountPrice: num(o.discount_price), discountUntil: String(o.discount_until || ""), priceTwoPayments: num(o.priceTwoPayments),
+        priceSinglePayment: num(o.priceSinglePayment), discountPrice: num(o.discount_price), discountUntil: String(o.discount_until || ""), nearby: String(o.nearby || ""), reviews: String(o.reviews || ""), priceTwoPayments: num(o.priceTwoPayments),
         priceMonthly: num(o.priceMonthly), extraFees: num(o.extraFees) || 0,
         note: o.note ? String(o.note) : undefined,
         title_en: String(o.title_en), address_en: String(o.address_en), rooms_en: String(o.rooms_en),
@@ -594,7 +615,7 @@
         if (r.ok) { const d = await r.json(); UNITS = d.units; LAST_UPDATE = d.lastUpdate; }
       } catch (e2) { /* يبقى الاحتياطي المضمّن */ }
     }
-    ["search", "district", "sort", "availOnly", "rooms"].forEach(id =>
+    ["search", "district", "sort", "availOnly", "favOnly", "rooms"].forEach(id =>
       document.getElementById(id).addEventListener("input", render));
     document.getElementById("waFloat").href = `https://wa.me/${CONTACT_PHONE}`;
     document.getElementById("footerWa").href = `https://wa.me/${CONTACT_PHONE}`;
@@ -677,6 +698,14 @@
     if (e.key === "Escape" && document.getElementById("cmpModal").classList.contains("open")) closeCmp();
   });
   document.addEventListener("click", e => {
+    const fb = e.target.closest(".fav-btn");
+    if (fb) {
+      const id = String(fb.dataset.id);
+      const list = favs();
+      saveFavs(list.includes(id) ? list.filter(x => x !== id) : [...list, id]);
+      render();
+      return;
+    }
     const sh = e.target.closest(".share-btn");
     if (sh) {
       const u = UNITS.find(x => String(x.id) === sh.dataset.id);
