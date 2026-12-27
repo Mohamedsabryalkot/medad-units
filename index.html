@@ -276,6 +276,9 @@
   // ==== بيانات الوحدات: عدّلها أو اربطها بملف JSON لاحقاً ====
   // الأرقام والأسماء هنا وهمية للتجربة فقط.
   const CONTACT_PHONE = "966579725558"; // رقم واتساب بدون + أو مسافات
+  const CLOCK_TOWER_PHONE = "966541180768"; // واتساب شقق برج الساعة (مكة)
+  // رقم التواصل حسب الوحدة: شقق برج الساعة لها رقم مستقل
+  const phoneFor = unit => (String(unit.address || "").includes("برج الساعة") ? CLOCK_TOWER_PHONE : CONTACT_PHONE);
   const PAGE_URL = "https://mohamedsabryalkot.github.io/medad-units/";
   // ضع معرّف Google Analytics هنا (مثل G-XXXXXXX) لتفعيل تتبع المشاهدات والطلبات، أو اتركه فارغاً
   const GA_ID = "G-5KF01T7R2H";
@@ -370,7 +373,7 @@
   function waLink(unit) {
     const page = "https://mohamedsabryalkot.github.io/medad-units/";
     const msg = encodeURIComponent(`${t("waMsg")} (${E(unit, "title")} - ${unit.id} - ${dname(unit.district)})\n${t("photos")} ${page}#unit-${unit.id}`);
-    return `https://wa.me/${CONTACT_PHONE}?text=${msg}`;
+    return `https://wa.me/${phoneFor(unit)}?text=${msg}`;
   }
 
   // المفضلة تُحفظ في متصفح الزائر
@@ -631,7 +634,7 @@
     const when = new Date(`${dateEl.value}T${timeEl.value}`).toLocaleString(isAr() ? "ar-SA" : "en-US", { dateStyle: "full", timeStyle: "short" });
     const msg = `${t("visitMsg")} (${E(unit, "title")} - ${dname(unit.district)})\n${t("visitDate")}: ${when}\n${t("photos")} https://mohamedsabryalkot.github.io/medad-units/#unit-${unit.id}`;
     track("visit_request", { unit: unit.id });
-    window.open(`https://wa.me/${CONTACT_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    window.open(`https://wa.me/${phoneFor(unit)}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
 
   // ==== المقارنة والمشاركة والتتبع ====
