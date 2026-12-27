@@ -174,8 +174,6 @@
   .unit .btn.wa { background: #25d366; border-color: #25d366; color: #fff; }
   .unit .visit { border-top-color: var(--border); }
   .unit .visit input { background: #fff; color: #1d2733; border-color: var(--border); }
-  .map-box iframe { width: 100%; height: 240px; border: 0; border-radius: 10px; margin-top: 10px; }
-  .map-box[hidden] { display: none; }
   .avail-only { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 15px; color: #f3d77a; cursor: pointer; }
   .avail-only input { width: 18px; height: 18px; accent-color: #d4a941; }
   .ticker { overflow: hidden; background: #1f3a34; color: #fff; white-space: nowrap; }
@@ -436,10 +434,9 @@
             ${adBtn}
             <button type="button" class="btn share-btn" data-id="${u.id}">${t("share")}</button>
             <button type="button" class="btn v-toggle">${t("visit")}</button>
-            <button type="button" class="btn map-btn" data-id="${u.id}">${t("map")}</button>
+            <a class="btn" href="${u.mapUrl}" target="_blank" rel="noopener">${t("map")}</a>
             <a class="btn wa" href="${waLink(u)}" target="_blank" rel="noopener">${t("whatsapp")}</a>
           </div>
-          <div class="map-box" id="map-${u.id}" hidden></div>
           ${visitBox}
         </div>
       </article>`;
@@ -655,23 +652,6 @@
     if (e.key === "Escape" && document.getElementById("cmpModal").classList.contains("open")) closeCmp();
   });
   document.addEventListener("click", e => {
-    const mb = e.target.closest(".map-btn");
-    if (mb) {
-      const u = UNITS.find(x => String(x.id) === mb.dataset.id);
-      const box = document.getElementById("map-" + mb.dataset.id);
-      if (!u || !box) return;
-      if (!box.hidden) { box.hidden = true; return; }
-      if (!box.firstElementChild) {
-        const f = document.createElement("iframe");
-        f.loading = "lazy";
-        f.referrerPolicy = "no-referrer-when-downgrade";
-        f.title = E(u, "title");
-        f.src = `https://maps.google.com/maps?q=${encodeURIComponent(E(u, "address"))}&output=embed`;
-        box.appendChild(f);
-      }
-      box.hidden = false;
-      return;
-    }
     const sh = e.target.closest(".share-btn");
     if (sh) {
       const u = UNITS.find(x => String(x.id) === sh.dataset.id);
