@@ -507,7 +507,7 @@
     let list = UNITS.filter(u =>
       (!av || u.status !== "reserved") &&
       (!fo || favs().includes(String(u.id))) &&
-      (!rm || u.rooms === rm) &&
+      (!rm || roomKey(u) === rm) &&
       (!d || u.district === d) &&
       (!q || u.title.includes(q) || u.district.includes(q) || u.id.includes(q))
     );
@@ -531,12 +531,18 @@
     sel.value = cur;
   }
 
+  // الاستوديو يُعرف من عدد الغرف أو العنوان، لأن بعض الاستوديوهات لا تحمل عدد غرف في الجدول
+  const roomKey = u => /استو?ديو/.test(`${u.rooms} ${u.title}`) ? "studio" : (u.rooms || "");
+
   function buildRooms() {
     const sel = document.getElementById("rooms");
     const cur = sel.value;
     sel.innerHTML = `<option value="">${t("allRooms")}</option>`;
     const seen = new Map();
-    UNITS.forEach(u => { if (u.rooms && !seen.has(u.rooms)) seen.set(u.rooms, E(u, "rooms") || u.rooms); });
+    UNITS.forEach(u => {
+      const k = roomKey(u);
+      if (k && !seen.has(k)) seen.set(k, k === "studio" ? (isAr() ? "استوديو" : "Studio") : (E(u, "rooms") || u.rooms));
+    });
     seen.forEach((label, value) => {
       const o = document.createElement("option");
       o.value = value; o.textContent = label; sel.appendChild(o);
