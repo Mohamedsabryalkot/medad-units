@@ -369,7 +369,7 @@
 
   function waLink(unit) {
     const page = "https://mohamedsabryalkot.github.io/medad-units/";
-    const msg = encodeURIComponent(`${t("waMsg")} (${E(unit, "title")} - ${dname(unit.district)})\n${t("photos")} ${page}#unit-${unit.id}`);
+    const msg = encodeURIComponent(`${t("waMsg")} (${E(unit, "title")} - ${unit.id} - ${dname(unit.district)})\n${t("photos")} ${page}#unit-${unit.id}`);
     return `https://wa.me/${CONTACT_PHONE}?text=${msg}`;
   }
 
