@@ -6,11 +6,11 @@
 <meta name="description" content="قائمة الوحدات المتاحة للتأجير">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="مداد السكن">
-<meta property="og:title" content="الوحدات المتاحة للتأجير">
+<meta property="og:title" content="مداد السكن للتطوير العقاري">
 <meta property="og:description" content="قائمة الوحدات المتاحة للتأجير">
 <meta property="og:url" content="https://mohamedsabryalkot.github.io/medad-units/">
 <meta property="og:image" content="https://mohamedsabryalkot.github.io/medad-units/photos/a104-cover.png">
-<title>الوحدات المتاحة للتأجير</title>
+<title>مداد السكن للتطوير العقاري</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
@@ -544,7 +544,7 @@
   function applyLang() {
     document.documentElement.lang = LANG;
     document.documentElement.dir = isAr() ? "rtl" : "ltr";
-    document.title = t("title");
+    document.title = isAr() ? "مداد السكن للتطوير العقاري" : "Medad Alskan for Real Estate Development";
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     document.getElementById("langBtn").textContent = t("langBtn");
