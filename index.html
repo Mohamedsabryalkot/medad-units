@@ -452,6 +452,9 @@
     return arr;
   }
 
+  // السعر السنوي للفلتر: الدفعة الواحدة، وإن لم تتوفر فالشهري × 12
+  const yearlyPrice = u => u.priceSinglePayment || (u.priceMonthly ? u.priceMonthly * 12 : 0);
+
   function render() {
     const q = document.getElementById("search").value.trim();
     const d = document.getElementById("district").value;
@@ -463,7 +466,7 @@
     let list = UNITS.filter(u =>
       (!av || u.status !== "reserved") &&
       (!rm || u.rooms === rm) &&
-      (!pm || (u.priceSinglePayment && u.priceSinglePayment <= pm)) &&
+      (!pm || (yearlyPrice(u) && yearlyPrice(u) <= pm)) &&
       (!d || u.district === d) &&
       (!q || u.title.includes(q) || u.district.includes(q) || u.id.includes(q))
     );
