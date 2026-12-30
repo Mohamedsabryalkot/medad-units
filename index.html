@@ -522,6 +522,13 @@
       const o = document.createElement("option");
       o.value = name; o.textContent = dname(name); sel.appendChild(o);
     });
+    // مدن قادمة قريباً: تظهر في القائمة لكن غير قابلة للاختيار
+    [{ ar: "جدة", en: "Jeddah" }, { ar: "حائل", en: "Hail" }].forEach(c => {
+      const o = document.createElement("option");
+      o.value = ""; o.disabled = true;
+      o.textContent = isAr() ? `${c.ar} (قريباً)` : `${c.en} (soon)`;
+      sel.appendChild(o);
+    });
     sel.value = cur;
   }
 
