@@ -434,6 +434,7 @@
             ${u.priceTwoPayments ? `<div><span>${t("twoPay")}</span><strong>${fmt(u.priceTwoPayments)} ${cur}</strong></div>` : ""}
             ${u.priceMonthly ? `<div><span>${t("monthly")}</span><strong>${fmt(u.priceMonthly)} ${cur}</strong></div>` : ""}
             ${yearlySave}
+            ${u.note ? `<div class="fee">${E(u, "note")}</div>` : ""}
             ${u.extraFees ? `<div class="fee">${t("extra")}: ${fmt(u.extraFees)} ${cur}</div>` : ""}
           </div>`;
     const hasBuilding = /غرفتان وصالة|استوديو|^\s*غرفة وصالة\s*$|ومسبح/.test(u.rooms || "");
