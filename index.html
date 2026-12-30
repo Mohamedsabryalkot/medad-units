@@ -186,12 +186,6 @@
   .brand { cursor: pointer; }
   .avail-only { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 15px; color: #f3d77a; cursor: pointer; }
   .avail-only input { width: 18px; height: 18px; accent-color: #d4a941; }
-  .ticker { overflow: hidden; background: #1f3a34; color: #fff; white-space: nowrap; }
-  .ticker-track { display: inline-flex; animation: ticker 28s linear infinite; will-change: transform; }
-  .ticker-track span { padding: 8px 32px; font-weight: 700; font-size: 15px; }
-  .ticker-track span::after { content: "✦"; margin-inline-start: 32px; opacity: .6; }
-  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(50%); } }
-  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 </style>
 </head>
 <body>
@@ -208,11 +202,6 @@
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span data-i18n="ticker">مداد السكن للتطوير العقاري</span><span data-i18n="ticker">مداد السكن للتطوير العقاري</span><span data-i18n="ticker">مداد السكن للتطوير العقاري</span><span data-i18n="ticker">مداد السكن للتطوير العقاري</span>
-  </div>
-</div>
 
 <main class="wrap">
   <h1 data-i18n="title">الوحدات المتاحة للتأجير</h1>
